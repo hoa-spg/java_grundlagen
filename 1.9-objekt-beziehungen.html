@@ -101,11 +101,14 @@
         <h2>Lernziele</h2>
         <ul class="lernziele-list">
           <li><a class="lernziel-link" href="#abschnitt-1">erklären, was eine Objektreferenz ist und wie sie sich von einem Wert eines primitiven Datentyps unterscheidet<span class="lernziel-ziel">Abschnitt 1</span></a></li>
-          <li><a class="lernziel-link" href="#abschnitt-2">Beziehungen zwischen Objekten über Attribute eines Referenzdatentyps modellieren<span class="lernziel-ziel">Abschnitt 2</span></a></li>
-          <li><a class="lernziel-link" href="#abschnitt-2"><code>null</code> als &bdquo;Platz ist frei&ldquo; interpretieren und vor Methodenaufrufen prüfen<span class="lernziel-ziel">Abschnitt 2</span></a></li>
-          <li><a class="lernziel-link" href="#abschnitt-4">den ersten freien Platz mit verschachtelten bzw. <code>else if</code>-Bedingungen finden<span class="lernziel-ziel">Abschnitt 4</span></a></li>
-          <li><a class="lernziel-link" href="#abschnitt-5">Objektreferenzen mit <code>==</code> vergleichen (dasselbe Objekt?)<span class="lernziel-ziel">Abschnitt 5</span></a></li>
-          <li><a class="lernziel-link" href="#abschnitt-5">über eine Objektreferenz Methoden eines anderen Objekts aufrufen (z.&nbsp;B. Gesamtgewicht berechnen)<span class="lernziel-ziel">Abschnitt 5</span></a></li>
+          <li><a class="lernziel-link" href="#abschnitt-2">erklären, dass Objekte am Heap liegen und so lange erreichbar sind, wie es eine Objektreferenz auf sie gibt<span class="lernziel-ziel">Abschnitt 2</span></a></li>
+          <li><a class="lernziel-link" href="#abschnitt-2">beschreiben, was der Garbage Collector mit Objekten ohne Objektreferenz macht<span class="lernziel-ziel">Abschnitt 2</span></a></li>
+          <li><a class="lernziel-link" href="#abschnitt-2">Objektreferenzen mit <code>==</code> vergleichen (dasselbe Objekt?)<span class="lernziel-ziel">Abschnitt 2</span></a></li>
+          <li><a class="lernziel-link" href="#abschnitt-3">mit <code>toString()</code> eine Textdarstellung eines Objekts erzeugen und die Standardausgabe <code>Klasse@Hashcode</code> erkennen<span class="lernziel-ziel">Abschnitt 3</span></a></li>
+          <li><a class="lernziel-link" href="#abschnitt-4">Beziehungen zwischen Objekten über Attribute eines Referenzdatentyps modellieren<span class="lernziel-ziel">Abschnitt 4</span></a></li>
+          <li><a class="lernziel-link" href="#abschnitt-4"><code>null</code> als &bdquo;Platz ist frei&ldquo; interpretieren und vor Methodenaufrufen prüfen<span class="lernziel-ziel">Abschnitt 4</span></a></li>
+          <li><a class="lernziel-link" href="#abschnitt-6">den ersten freien Platz mit verschachtelten bzw. <code>else if</code>-Bedingungen finden<span class="lernziel-ziel">Abschnitt 6</span></a></li>
+          <li><a class="lernziel-link" href="#abschnitt-7">über eine Objektreferenz Methoden eines anderen Objekts aufrufen (z.&nbsp;B. Gesamtgewicht berechnen)<span class="lernziel-ziel">Abschnitt 7</span></a></li>
         </ul>
       </section>
 
@@ -153,7 +156,138 @@ Kunde k3 = null;                 // keine Objektreferenz: k3 verweist auf kein O
       </section>
 
       <section class="section">
-        <h2 id="abschnitt-2">2 &mdash; Objekte stehen in Beziehung</h2>
+        <h2 id="abschnitt-2">2 &mdash; Objekte im Speicher: Heap und Garbage Collector</h2>
+        <p>
+          Jedes Objekt, das mit <code>new</code> erzeugt wird, landet in einem eigenen Speicherbereich, dem
+          <strong>Heap</strong> (englisch für &bdquo;Haufen&ldquo;). Die Variable bekommt nur die Objektreferenz &ndash;
+          sozusagen die Adresse, unter der das Objekt am Heap zu finden ist.
+        </p>
+        <p>
+          Wichtig ist der Unterschied zu lokalen Variablen: Eine lokale Variable gibt es nur, solange ihre Methode
+          läuft. Ein Objekt am Heap ist dagegen an keine Methode gebunden. Wer eine Objektreferenz hat, kann von
+          <strong>überall</strong> im Programm darauf zugreifen &ndash; egal, in welcher Methode das Objekt erzeugt
+          wurde. Gibt man die Objektreferenz als Parameter weiter oder speichert sie in einem Attribut, ist das
+          Objekt auch dort erreichbar, und es bleibt bestehen, wenn die Methode, die es erzeugt hat, längst fertig ist.
+        </p>
+        <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Das Objekt hängt nicht an einer Variable</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">Kunde k1 = new Kunde("Anna");    // Objekt am Heap, k1 verweist darauf
+Kunde k2 = k1;                   // k2 verweist auf dasselbe Objekt
+k1 = null;                       // k1 verweist auf nichts mehr ...
+System.out.println(k2.getName()); // ... das Objekt gibt es aber noch: Anna</code></pre>
+</div>
+        <h3>Gleich oder dasselbe? Der Vergleich mit ==</h3>
+        <p>
+          Weil eine Variable nur die Objektreferenz enthält, vergleicht <code>==</code> bei Referenzdatentypen die
+          <strong>Objektreferenzen</strong>: Das Ergebnis ist <code>true</code>, wenn beide auf <em>dasselbe</em>
+          Objekt am Heap verweisen. Zwei Objekte mit gleichem Inhalt sind trotzdem zwei verschiedene Objekte.
+        </p>
+        <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">== vergleicht Objektreferenzen</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">Kunde a = new Kunde("Anna");
+Kunde b = new Kunde("Anna");     // zweites Objekt mit gleichem Inhalt
+Kunde c = a;                     // zweite Objektreferenz auf das erste Objekt
+
+System.out.println(a == b);      // false: zwei verschiedene Objekte
+System.out.println(a == c);      // true: dasselbe Objekt</code></pre>
+</div>
+        <h3>Objekte ohne Objektreferenz: der Garbage Collector</h3>
+        <p>
+          Gibt es auf ein Objekt <strong>keine Objektreferenz mehr</strong>, kann man nicht mehr darauf zugreifen
+          &ndash; es gibt schlicht keinen Weg mehr dorthin. Das passiert zum Beispiel, wenn man der einzigen
+          Variable, die auf das Objekt verweist, <code>null</code> oder ein anderes Objekt zuweist.
+        </p>
+        <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Ein Objekt wird unerreichbar</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">Kunde k = new Kunde("Anna");
+k = new Kunde("Berta");          // auf "Anna" verweist nun nichts mehr: unerreichbar
+k = null;                        // jetzt ist auch "Berta" unerreichbar</code></pre>
+</div>
+        <p>
+          Um solche Objekte muss man sich nicht kümmern. Der <strong>Garbage Collector</strong> (&bdquo;Müllabfuhr&ldquo;)
+          von Java sucht im Hintergrund nach Objekten, auf die keine Objektreferenz mehr verweist, und gibt ihren
+          Speicher <strong>irgendwann</strong> frei &ndash; wann genau, entscheidet Java selbst. Ein Objekt
+          ausdrücklich zu löschen ist in Java weder nötig noch möglich.
+        </p>
+        <div class="callout callout-info">
+  <div class="callout-icon">&#8505;</div>
+  <div class="callout-body">
+    <div class="callout-title">Entfernen heißt: Objektreferenz löschen</div>
+    <p>Setzt ein Auto den Platz <code>fahrer</code> auf <code>null</code>, wird nicht die Person gelöscht, sondern
+          nur die Objektreferenz im Auto. Hat das Programm noch an anderer Stelle eine Objektreferenz auf die
+          Person, gibt es sie dort unverändert weiter. Erst wenn keine Objektreferenz mehr übrig ist, räumt der
+          Garbage Collector das Objekt weg.</p>
+  </div>
+</div>
+      </section>
+
+      <section class="section">
+        <h2 id="abschnitt-3">3 &mdash; Objekte als Text: toString</h2>
+        <p>
+          Übergibt man <code>System.out.println</code> eine Objektreferenz, erscheint etwas auf den ersten Blick
+          Seltsames:
+        </p>
+        <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Ausgabe ohne toString</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">Kunde k = new Kunde("Anna");
+System.out.println(k);           // Ausgabe z. B.: Kunde@1b6d3586</code></pre>
+</div>
+        <p>
+          Java weiß nicht, wie ein Kunde als Text aussehen soll. Deshalb wird nur der Klassenname, ein
+          <code>@</code> und der <strong>Hashcode</strong> des Objekts ausgegeben &ndash; eine Zahl (hexadezimal
+          geschrieben), die Java jedem Objekt zuordnet. Über den Inhalt des Objekts sagt sie nichts aus. Sie hilft
+          höchstens zu erkennen, ob zwei Ausgaben vom selben Objekt stammen.
+        </p>
+        <p>
+          Abhilfe schafft die Methode <code>public String toString()</code>. Sie erstellt eine Textdarstellung
+          des Objekts und gibt sie als String zurück. Gibt es sie in der Klasse, verwendet Java sie automatisch,
+          wann immer ein Objekt als Text gebraucht wird: bei <code>System.out.println(k)</code> und bei der
+          String-Verkettung (<code>"Kunde: " + k</code>).
+        </p>
+        <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Kunde.java (Auszug)</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">public String toString() {
+    return "Kunde " + name;
+}
+
+public void print() {
+    System.out.println(this);    // ruft automatisch toString() auf
+}</code></pre>
+</div>
+        <p>
+          <code>toString</code> <em>gibt nichts aus</em>, sondern liefert nur den String. So lässt er sich
+          weiterverwenden, etwa in der <code>toString</code>-Methode eines anderen Objekts. Die Ausgabe auf der
+          Konsole übernimmt <code>print</code>, das dafür einfach <code>this</code> an <code>println</code> übergibt.
+        </p>
+        <div class="callout callout-warning">
+  <div class="callout-icon">&#9888;</div>
+  <div class="callout-body">
+    <div class="callout-title">toString einer Objektreferenz, die null ist</div>
+    <p>Bei der String-Verkettung wird aus einer Objektreferenz, die <code>null</code> ist, einfach der Text
+          <code>null</code>. Ein ausdrücklicher Aufruf wie <code>mieter.toString()</code> bricht dagegen mit einer
+          <code>NullPointerException</code> ab. Soll statt <code>null</code> etwas Sinnvolles wie &bdquo;--frei--&ldquo;
+          erscheinen, vorher mit <code>if (mieter != null)</code> prüfen.</p>
+  </div>
+</div>
+      </section>
+
+      <section class="section">
+        <h2 id="abschnitt-4">4 &mdash; Objekte stehen in Beziehung</h2>
         <p>
           Oft stehen Objekte in Beziehung zueinander. Ein häufiger Fall: In Objekten einer Klasse werden mehrere
           Instanzen einer anderen Klasse verwaltet. In Lektion 1.6 wurde die Klasse <code>Person</code>
@@ -182,7 +316,7 @@ Kunde k3 = null;                 // keine Objektreferenz: k3 verweist auf kein O
       </section>
 
       <section class="section">
-        <h2 id="abschnitt-3">3 &mdash; Die Klasse Auto</h2>
+        <h2 id="abschnitt-5">5 &mdash; Die Klasse Auto</h2>
         <p>Die Klasse <code>Person</code> wird dabei mit ihrer Methode <code>printPerson()</code> (Lektion 1.6) und einer Get-Methode <code>getGewicht()</code> vorausgesetzt.</p>
         <details class="code-collapse">
   <summary><span class="code-filename">Auto.java</span> <span class="code-collapse-hint">Code anzeigen (165 Zeilen)</span></summary>
@@ -361,7 +495,7 @@ Kunde k3 = null;                 // keine Objektreferenz: k3 verweist auf kein O
       </section>
 
       <section class="section">
-        <h2 id="abschnitt-4">4 &mdash; Einsteigen: den ersten freien Platz finden</h2>
+        <h2 id="abschnitt-6">6 &mdash; Einsteigen: den ersten freien Platz finden</h2>
         <p>
           Die wesentlichen Überlegungen stecken in <code>einsteigen(Person person)</code>. Der Parameter
           <code>person</code> übergibt die Objektreferenz auf die einsteigende Person. Die Logik: Die Person nimmt den
@@ -396,7 +530,7 @@ Kunde k3 = null;                 // keine Objektreferenz: k3 verweist auf kein O
       </section>
 
       <section class="section">
-        <h2 id="abschnitt-5">5 &mdash; Aussteigen: Objektreferenzen vergleichen</h2>
+        <h2 id="abschnitt-7">7 &mdash; Aussteigen: Objektreferenzen vergleichen</h2>
         <p>
           <code>aussteigen(Person person)</code> ist ähnlich aufgebaut, vergleicht aber, ob die übergebene
           Objektreferenz <strong>gleich</strong> einem der Plätze ist (<code>this.fahrer == person</code>). Bei
@@ -624,7 +758,7 @@ void testEinstellen() {
 
       <section class="section section-fehler">
 <details class="fold-box">
-<summary><h2>Häufige Fehler</h2><span class="quiz-box-hint">3 Fehler &middot; zum Aufklappen klicken</span></summary>
+<summary><h2>Häufige Fehler</h2><span class="quiz-box-hint">4 Fehler &middot; zum Aufklappen klicken</span></summary>
 <div class="fold-body">
         <div class="fehler-item">
   <div class="fehler-title">Fehler: Methode auf leerem Platz aufgerufen</div>
@@ -635,6 +769,11 @@ void testEinstellen() {
   <div class="fehler-title">Fehler: Person sitzt auf allen Plätzen</div>
   <p>Nach einem <code>einsteigen</code> sind alle drei Plätze mit derselben Person belegt.</p>
           <p class="fehler-fix">Die Prüfungen wurden als drei unabhängige <code>if</code> geschrieben. Es braucht <code>else</code> bzw. <code>else if</code>, damit nach dem ersten freien Platz Schluss ist.</p>
+</div>
+        <div class="fehler-item">
+  <div class="fehler-title">Fehler: Ausgabe wie Kunde@1b6d3586</div>
+  <p><code>System.out.println(k)</code> zeigt nur Klassenname und Hashcode statt der Daten des Objekts.</p>
+          <p class="fehler-fix">In der Klasse fehlt <code>public String toString()</code> &ndash; oder sie ist falsch geschrieben (z.&nbsp;B. <code>tostring</code>), dann wird sie nicht automatisch verwendet.</p>
 </div>
         <div class="fehler-item">
   <div class="fehler-title">Fehler: Reihenfolge in der Bedingung</div>
@@ -721,7 +860,7 @@ void testEinstellen() {
 
       <section class="section section-quiz">
         <details class="quiz-box">
-<summary><h2>Quiz</h2><span class="quiz-box-hint">3 Fragen &middot; zum Aufklappen klicken</span></summary>
+<summary><h2>Quiz</h2><span class="quiz-box-hint">4 Fragen &middot; zum Aufklappen klicken</span></summary>
 <div class="quiz" id="quiz-9">
   <div class="quiz-frage" data-multi="1">
     <p class="quiz-q"><span class="quiz-num">Frage 1</span> Ein Attribut hat einen Referenzdatentyp (z. B. <code>private Kunde kunde;</code>) und wird im Konstruktor nicht gesetzt. Was stimmt nach dem Erzeugen des Objekts?</p>
@@ -750,16 +889,29 @@ void testEinstellen() {
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Bei Referenzen prüft <code>==</code>, ob beide Variablen auf dasselbe Objekt verweisen – nicht, ob die Inhalte gleich sind. Inhalte vergleicht man mit <code>equals</code>, wie man es von Strings kennt.</div>
   </div>
   <div class="quiz-frage" data-multi="0">
-    <p class="quiz-q"><span class="quiz-num">Frage 3</span> Warum prüft man vor einem Aufruf wie <code>ref.methode()</code> oft <code>if (ref != null)</code>?</p>
+    <p class="quiz-q"><span class="quiz-num">Frage 3</span> Eine Klasse <code>Kunde</code> hat keine Methode <code>toString</code>. Was gibt <code>System.out.println(new Kunde("Anna"));</code> aus?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-9-3"> <span>Damit keine <code>NullPointerException</code> auftritt, wenn die Objektreferenz <code>null</code> ist.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-9-3"> <span>Die Prüfung ist überflüssig, Java prüft das selbst.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-9-3"> <span>Damit der Code schneller läuft.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-9-3"> <span>Weil <code>methode</code> sonst <code>private</code> wäre.</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-9-3"> <span>Etwas wie <code>Kunde@1b6d3586</code>: Klassenname und Hashcode des Objekts.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-9-3"> <span>Anna</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-9-3"> <span>Nichts, der Code übersetzt nicht.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-9-3"> <span>Alle Attribute mit ihren Werten.</span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
-    <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Ist die Objektreferenz <code>null</code>, gibt es auch keine Methode, die aufgerufen werden könnte &ndash; das Programm bricht ab.</div>
+    <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Ohne eigene <code>toString</code>-Methode weiß Java nicht, wie das Objekt als Text aussehen soll, und gibt Klassenname, <code>@</code> und Hashcode aus. Mit <code>public String toString()</code> bestimmt man selbst, welcher Text erscheint.</div>
+  </div>
+  <div class="quiz-frage" data-multi="1">
+    <p class="quiz-q"><span class="quiz-num">Frage 4</span> Auf ein Objekt verweist keine einzige Objektreferenz mehr. Welche Aussagen stimmen?</p>
+    <p class="quiz-hint">Mehrere Antworten sind richtig.</p>
+    <ul class="quiz-opts">
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-9-4"> <span>Man muss das Objekt selbst mit einem Befehl löschen, sonst bleibt es für immer im Speicher.</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-9-4"> <span>Das Programm kann nicht mehr auf das Objekt zugreifen.</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-9-4"> <span>Der Garbage Collector gibt seinen Speicher irgendwann frei.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-9-4"> <span>Das Objekt wird sofort und genau in diesem Moment gelöscht.</span></label></li>
+    </ul>
+    <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
+    <p class="quiz-feedback" hidden></p>
+    <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Ohne Objektreferenz gibt es keinen Weg mehr zum Objekt. Der Garbage Collector findet solche Objekte im Hintergrund und gibt ihren Speicher frei &ndash; wann, entscheidet Java. Ein ausdrückliches Löschen gibt es in Java nicht.</div>
   </div>
   <div class="quiz-summary"><span class="quiz-score"></span><button type="button" class="quiz-reset">Zur&uuml;cksetzen</button></div>
 </div>
