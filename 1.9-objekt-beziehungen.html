@@ -249,19 +249,24 @@ System.out.println(karl);        // Ausgabe z. B.: Mitarbeiter@1b6d3586</code></
     <span class="code-lang">Java</span>
   </div>
   <pre><code class="language-java">public String toString() {
-    return name + " (Geburtsjahr: " + geburtsjahr + ")";
+    String beschaeftigung = "Vollzeit";
+    if (isTeilzeit()) {
+        beschaeftigung = "Teilzeit";
+    }
+    return kuerzel() + " " + name + " (Geburtsjahr: "
+           + geburtsjahr + "), " + stundenlohn + " Euro/h, "
+           + anzahlWochenStunden + " h/Woche (" + beschaeftigung + ")";
 }
 
 public void print() {
-    System.out.println(this);    // ruft automatisch toString() auf
+    System.out.println(this);   // ruft toString() auf
 }</code></pre>
 </div>
         <p>
           <code>toString</code> <em>gibt nichts aus</em>, sondern liefert nur den String. So lässt er sich
           weiterverwenden, etwa in der <code>toString</code>-Methode einer Firma, die ihre Mitarbeiter auflistet.
           Die Ausgabe auf der Konsole übernimmt <code>print</code>, das dafür einfach <code>this</code> an
-          <code>println</code> übergibt. Im Projekt bekommt der Mitarbeiter seine <code>toString</code>-Methode in
-          Lektion 2.5; bis dahin gibt <code>print</code> die Daten direkt aus.
+          <code>println</code> übergibt.
         </p>
         <div class="callout callout-warning">
   <div class="callout-icon">&#9888;</div>
@@ -472,7 +477,7 @@ if (ma1 != null) {
     <span class="projekt-step">Projektschritt 1.9</span>
     <h3>Die Firma mit drei Plätzen</h3>
   </div>
-<p>Die Teile aus dieser Lektion ergeben zusammen die Klasse <code>Firma</code> mit drei Plätzen <code>ma1</code>, <code>ma2</code>, <code>ma3</code>: einstellen (erster freier Platz), kündigen über die Objektreferenz und über den Namen, Anzahl der Mitarbeiter, Summe der Kosten und Ausgabe. Dazu eine Testklasse <code>TestFirma</code> und JUnit-Tests <code>FirmaTest</code> (im Beispielordner).</p>
+<p>Die Teile aus dieser Lektion ergeben zusammen die Klasse <code>Firma</code> mit drei Plätzen <code>ma1</code>, <code>ma2</code>, <code>ma3</code>: einstellen (erster freier Platz), kündigen über die Objektreferenz und über den Namen, Anzahl der Mitarbeiter, Summe der Kosten und Ausgabe. Der <code>Mitarbeiter</code> bekommt eine <code>toString</code>-Methode, seine <code>print</code>-Methode verwendet sie. Dazu eine Testklasse <code>TestFirma</code> und JUnit-Tests <code>FirmaTest</code> (im Beispielordner).</p>
   <details class="code-collapse">
   <summary><span class="code-filename">src/main/java/Firma.java</span> <span class="code-collapse-hint">Code anzeigen (137 Zeilen)</span></summary>
 <div class="code-block">
@@ -615,6 +620,163 @@ public class Firma {
         }
         System.out.println("-----------------------------------------------");
         System.out.println("Kosten pro Monat: " + summeKosten() + " Euro");
+    }
+}</code></pre>
+</div>
+</details>
+  <details class="code-collapse">
+  <summary><span class="code-filename">src/main/java/Mitarbeiter.java</span> <span class="code-collapse-hint">Code anzeigen (148 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">src/main/java/Mitarbeiter.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">/*
+  Personalverwaltung – die Klasse Mitarbeiter modelliert eine Person,
+  die in einer Firma arbeitet.
+  Stand: Lektion 1.9 (toString)
+*/
+public class Mitarbeiter {
+
+    // Objekteigenschaften (Attribute)
+    private String name;
+    private int geburtsjahr;
+    private int stundenlohn;          // in Euro
+    private int anzahlWochenStunden;
+
+    // Konstruktoren
+    public Mitarbeiter() {
+        setName("n/a");
+        setGeburtsjahr(1970);
+        setStundenlohn(10);
+        setAnzahlWochenStunden(40);
+    }
+
+    public Mitarbeiter(String name, int geburtsjahr) {
+        setName(name);
+        setGeburtsjahr(geburtsjahr);
+        setStundenlohn(10);
+        setAnzahlWochenStunden(40);
+    }
+
+    public Mitarbeiter(String name, int geburtsjahr, int stundenlohn,
+                       int anzahlWochenStunden)
+    {
+        setName(name);
+        setGeburtsjahr(geburtsjahr);
+        setStundenlohn(stundenlohn);
+        setAnzahlWochenStunden(anzahlWochenStunden);
+    }
+
+    // Get-/Set-Methoden mit Parameterprüfungen
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        // isBlank() liefert true bei "" und bei reinen Leerzeichen
+        if (name != null &amp;&amp; !name.isBlank()) {
+            this.name = name.trim();
+        } else {
+            System.out.println("Fehler: ungueltiger Name: " + name);
+            this.name = "n/a";
+        }
+    }
+
+    public int getGeburtsjahr() {
+        return geburtsjahr;
+    }
+
+    public void setGeburtsjahr(int geburtsjahr) {
+        if (geburtsjahr &gt;= 1900 &amp;&amp; geburtsjahr &lt;= 2050) {
+            this.geburtsjahr = geburtsjahr;
+        } else {
+            System.out.println("Fehler: ungueltiges Geburtsjahr: " + geburtsjahr);
+            this.geburtsjahr = 1970;
+        }
+    }
+
+    public int getStundenlohn() {
+        return stundenlohn;
+    }
+
+    public void setStundenlohn(int stundenlohn) {
+        if (stundenlohn &gt; 7 &amp;&amp; stundenlohn &lt; 1000) {
+            this.stundenlohn = stundenlohn;
+        } else {
+            System.out.println("Fehler: ungueltiger Stundenlohn: " + stundenlohn);
+            this.stundenlohn = 10;
+        }
+    }
+
+    public int getAnzahlWochenStunden() {
+        return anzahlWochenStunden;
+    }
+
+    public void setAnzahlWochenStunden(int anzahlWochenStunden) {
+        if (anzahlWochenStunden &gt; 0 &amp;&amp; anzahlWochenStunden &lt;= 50) {
+            this.anzahlWochenStunden = anzahlWochenStunden;
+        } else {
+            System.out.println("Fehler: ungueltige Wochenstundenanzahl: "
+                               + anzahlWochenStunden);
+            this.anzahlWochenStunden = 40;
+        }
+    }
+
+    // Weitere Methoden
+    public int alterBerechnen(int aktuellesJahr) {
+        return aktuellesJahr - getGeburtsjahr();
+    }
+
+    public int getKostenProMonat(int anzahlWochen) {
+        return anzahlWochen * stundenlohn * anzahlWochenStunden;
+    }
+
+    public int getKostenProMonat() {
+        return getKostenProMonat(4);
+    }
+
+    public boolean isTeilzeit() {
+        return anzahlWochenStunden &lt; 38;
+    }
+
+    public double stundenProTag() {
+        // Typkonvertierung: sonst ganzzahlige Division (37 / 5 = 7)
+        double stunden = (double) anzahlWochenStunden / 5;
+        return stunden;
+    }
+
+    // "Karl Maier" -&gt; "K. M."
+    public String initialen() {
+        int leerzeichen = name.indexOf(" ");
+        if (leerzeichen &gt; 0 &amp;&amp; leerzeichen &lt; name.length() - 1) {
+            return name.charAt(0) + ". " + name.charAt(leerzeichen + 1) + ".";
+        } else {
+            return name.charAt(0) + ".";
+        }
+    }
+
+    // "Karl Maier" -&gt; "KAR"
+    public String kuerzel() {
+        if (name.length() &gt;= 3) {
+            return name.substring(0, 3).toUpperCase();
+        } else {
+            return name.toUpperCase();
+        }
+    }
+
+    public String toString() {
+        String beschaeftigung = "Vollzeit";
+        if (isTeilzeit()) {
+            beschaeftigung = "Teilzeit";
+        }
+        return kuerzel() + " " + name + " (Geburtsjahr: "
+               + geburtsjahr + "), " + stundenlohn + " Euro/h, "
+               + anzahlWochenStunden + " h/Woche (" + beschaeftigung + ")";
+    }
+
+    public void print() {
+        System.out.println(this);   // ruft toString() auf
     }
 }</code></pre>
 </div>

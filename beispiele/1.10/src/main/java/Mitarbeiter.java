@@ -144,15 +144,17 @@ public class Mitarbeiter {
         return balken;
     }
 
-    public void print() {
-        String beschaeftigung;
+    public String toString() {
+        String beschaeftigung = "Vollzeit";
         if (isTeilzeit()) {
             beschaeftigung = "Teilzeit";
-        } else {
-            beschaeftigung = "Vollzeit";
         }
-        System.out.println(kuerzel() + " " + name + " (Geburtsjahr: " + geburtsjahr
-                           + "), " + stundenlohn + " Euro/h, "
-                           + anzahlWochenStunden + " h/Woche (" + beschaeftigung + ")");
+        return kuerzel() + " " + name + " (Geburtsjahr: "
+               + geburtsjahr + "), " + stundenlohn + " Euro/h, "
+               + anzahlWochenStunden + " h/Woche (" + beschaeftigung + ")";
+    }
+
+    public void print() {
+        System.out.println(this);   // ruft toString() auf
     }
 }

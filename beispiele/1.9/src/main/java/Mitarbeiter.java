@@ -1,7 +1,7 @@
 /*
   Personalverwaltung – die Klasse Mitarbeiter modelliert eine Person,
   die in einer Firma arbeitet.
-  Stand: Lektion 1.8 (Strings)
+  Stand: Lektion 1.9 (toString)
 */
 public class Mitarbeiter {
 
@@ -132,15 +132,17 @@ public class Mitarbeiter {
         }
     }
 
-    public void print() {
-        String beschaeftigung;
+    public String toString() {
+        String beschaeftigung = "Vollzeit";
         if (isTeilzeit()) {
             beschaeftigung = "Teilzeit";
-        } else {
-            beschaeftigung = "Vollzeit";
         }
-        System.out.println(kuerzel() + " " + name + " (Geburtsjahr: " + geburtsjahr
-                           + "), " + stundenlohn + " Euro/h, "
-                           + anzahlWochenStunden + " h/Woche (" + beschaeftigung + ")");
+        return kuerzel() + " " + name + " (Geburtsjahr: "
+               + geburtsjahr + "), " + stundenlohn + " Euro/h, "
+               + anzahlWochenStunden + " h/Woche (" + beschaeftigung + ")";
+    }
+
+    public void print() {
+        System.out.println(this);   // ruft toString() auf
     }
 }

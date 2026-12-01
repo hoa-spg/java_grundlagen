@@ -3,7 +3,7 @@ import java.util.Random;
 /*
   Personalverwaltung – die Klasse Mitarbeiter modelliert eine Person,
   die in einer Firma arbeitet.
-  Stand: Lektion 2.5 (toString)
+  Stand: Lektion 1.11 (statische Methoden, Random)
 */
 public class Mitarbeiter {
 
@@ -164,7 +164,6 @@ public class Mitarbeiter {
         return balken;
     }
 
-    @Override
     public String toString() {
         String beschaeftigung = "Vollzeit";
         if (isTeilzeit()) {
@@ -176,6 +175,6 @@ public class Mitarbeiter {
     }
 
     public void print() {
-        System.out.println(this);
+        System.out.println(this);   // ruft toString() auf
     }
 }
