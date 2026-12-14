@@ -917,6 +917,18 @@ void testEinstellen() {
         }
     }
 
+    public Person getFahrer() {
+        return fahrer;
+    }
+
+    public Person getBeifahrer() {
+        return beifahrer;
+    }
+
+    public Person getRueckbank() {
+        return rueckbank;
+    }
+
     public void einsteigen(Person person) {
         // 1. Pruefung ob die Objektreferenz person nicht null ist
         if (person != null) {
@@ -938,28 +950,16 @@ void testEinstellen() {
         }
     }
 
-    public void aussteigenFahrer() {
-        fahrer = null;
-    }
-
-    public void aussteigenBeifahrer() {
-        beifahrer = null;
-    }
-
-    public void aussteigenRueckbank() {
-        rueckbank = null;
-    }
-
     public void aussteigen(Person person) {
         if (person != null) {
             if (this.fahrer == person) {
-                aussteigenFahrer();
+                fahrer = null;
             } else {
                 if (this.beifahrer == person) {
-                    aussteigenBeifahrer();
+                    beifahrer = null;
                 } else {
                     if (this.rueckbank == person) {
-                        aussteigenRueckbank();
+                        rueckbank = null;
                     } else {
                         System.out.println("Fehler: Person nicht im Auto.");
                     }
@@ -974,13 +974,13 @@ void testEinstellen() {
         if (name != null) {
             // Achtung: String-Vergleich immer mit der equals-Methode!
             if (this.fahrer != null &amp;&amp; name.equals(fahrer.getName())) {
-                aussteigenFahrer();
+                fahrer = null;
             } else {
                 if (this.beifahrer != null &amp;&amp; name.equals(beifahrer.getName())) {
-                    aussteigenBeifahrer();
+                    beifahrer = null;
                 } else {
                     if (this.rueckbank != null &amp;&amp; name.equals(rueckbank.getName())) {
-                        aussteigenRueckbank();
+                        rueckbank = null;
                     } else {
                         System.out.println("Fehler: Person nicht im Fahrzeug");
                     }
