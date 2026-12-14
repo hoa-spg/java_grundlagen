@@ -525,21 +525,20 @@ public Person kuendigen(String name) throws FirmaException {
         <details class="quiz-box">
 <summary><h2>Quiz</h2><span class="quiz-box-hint">4 Fragen &middot; zum Aufklappen klicken</span></summary>
 <div class="quiz" id="quiz-22">
-  <div class="quiz-frage" data-multi="0">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 1</span> Warum ist eine Fehlermeldung mit <code>System.out.println</code> keine vollständige Fehlerbehandlung?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-22-1"> <span>weil sie nur in <code>main</code> funktioniert</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-22-1"> <span>weil Konsolenausgaben verboten sind</span></label></li>
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-22-1"> <span>weil der Aufrufer nicht erfährt, dass etwas schiefging, und nicht darauf reagieren kann</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-22-1"> <span>weil sie zu langsam ist</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-22-1"> <span>weil sie nur in <code>main</code> funktioniert</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-22-1"> <span>weil Konsolenausgaben verboten sind</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-22-1"> <span>weil der Aufrufer nicht erfährt, dass etwas schiefging, und nicht darauf reagieren kann</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-22-1"> <span>weil sie zu langsam ist</span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Eine Oberfläche oder ein anderes Programmteil sieht die Konsolenausgabe nicht. Eine Exception dagegen unterbricht den normalen Ablauf und kann vom Aufrufer gefangen und behandelt werden.</div>
   </div>
-  <div class="quiz-frage" data-multi="1">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 2</span> Was trifft auf <code>throw</code> und <code>throws</code> zu?</p>
-    <p class="quiz-hint">Mehrere Antworten sind richtig.</p>
     <ul class="quiz-opts">
       <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-22-2"> <span><code>throws</code> im Methodenkopf kündigt an, dass die Methode eine Exception werfen kann.</span></label></li>
       <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-22-2"> <span><code>throw</code> steht im Methodenkopf, <code>throws</code> im Rumpf.</span></label></li>
@@ -550,25 +549,25 @@ public Person kuendigen(String name) throws FirmaException {
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> <code>throw</code> steht im Rumpf und wirft eine Exception. <code>throws</code> steht im Methodenkopf und kündigt an, dass die Methode eine Exception werfen kann. Gefangen wird eine Exception mit <code>catch</code>.</div>
   </div>
-  <div class="quiz-frage" data-multi="0">
-    <p class="quiz-q"><span class="quiz-num">Frage 3</span> Welche Aussage über checked und unchecked Exceptions stimmt?</p>
+  <div class="quiz-frage">
+    <p class="quiz-q"><span class="quiz-num">Frage 3</span> Welche Aussagen über checked und unchecked Exceptions stimmen?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-22-3"> <span>Checked Exceptions treten nur beim Übersetzen auf.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-22-3"> <span>Unchecked Exceptions müssen immer mit <code>throws</code> deklariert werden.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-22-3"> <span><code>NullPointerException</code> ist eine checked Exception.</span></label></li>
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-22-3"> <span>Checked Exceptions (abgeleitet von <code>Exception</code>) muss der Aufrufer fangen oder weitergeben; unchecked Exceptions (<code>RuntimeException</code>) nicht.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-22-3"> <span><code>NullPointerException</code> ist eine checked Exception.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-22-3"> <span>Checked Exceptions treten nur beim Übersetzen auf.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-22-3"> <span>Unchecked Exceptions müssen immer mit <code>throws</code> deklariert werden.</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-22-3"> <span>Checked Exceptions (abgeleitet von <code>Exception</code>) muss der Aufrufer fangen oder weitergeben; unchecked Exceptions (<code>RuntimeException</code>) nicht.</span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Bei checked Exceptions prüft der Compiler, dass sich jemand darum kümmert. <code>NullPointerException</code> oder <code>ArrayIndexOutOfBoundsException</code> sind unchecked &ndash; sie zeigen meist Programmierfehler an.</div>
   </div>
-  <div class="quiz-frage" data-multi="0">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 4</span> Wann wird ein <code>finally</code>-Block ausgeführt?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-22-4"> <span>nie, er ist nur Dokumentation</span></label></li>
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-22-4"> <span>immer &ndash; egal, ob der <code>try</code>-Block normal endet oder eine Exception auftritt</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-22-4"> <span>nur, wenn eine Exception aufgetreten ist</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-22-4"> <span>nur, wenn keine Exception aufgetreten ist</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-22-4"> <span>nie, er ist nur Dokumentation</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-22-4"> <span>immer &ndash; egal, ob der <code>try</code>-Block normal endet oder eine Exception auftritt</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-22-4"> <span>nur, wenn eine Exception aufgetreten ist</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-22-4"> <span>nur, wenn keine Exception aufgetreten ist</span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
@@ -621,7 +620,7 @@ public Person kuendigen(String name) throws FirmaException {
         const done = fragen.filter((f) => f.dataset.state).length;
         const ok = fragen.filter((f) => f.dataset.state === 'ok').length;
         score.textContent = done === 0
-          ? fragen.length + ' Fragen – wähle eine Antwort und prüfe sie.'
+          ? fragen.length + ' Fragen – Antworten ankreuzen und prüfen.'
           : ok + ' von ' + fragen.length + ' richtig'
             + (done < fragen.length ? ' (' + done + ' von ' + fragen.length + ' bearbeitet)' : '');
       };

@@ -1097,9 +1097,8 @@ void testEinstellen() {
         <details class="quiz-box">
 <summary><h2>Quiz</h2><span class="quiz-box-hint">4 Fragen &middot; zum Aufklappen klicken</span></summary>
 <div class="quiz" id="quiz-9">
-  <div class="quiz-frage" data-multi="1">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 1</span> Ein Attribut hat einen Referenzdatentyp (z. B. <code>private Kunde kunde;</code>) und wird im Konstruktor nicht gesetzt. Was stimmt nach dem Erzeugen des Objekts?</p>
-    <p class="quiz-hint">Mehrere Antworten sind richtig.</p>
     <ul class="quiz-opts">
       <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-9-1"> <span>Das Attribut verweist auf ein neues, leeres Kunde-Objekt.</span></label></li>
       <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-9-1"> <span>Der Code übersetzt nicht.</span></label></li>
@@ -1110,9 +1109,8 @@ void testEinstellen() {
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Nicht gesetzte Attribute mit Referenzdatentyp haben den Wert <code>null</code> – es entsteht kein Objekt. Ein Methodenaufruf darauf, z. B. <code>kunde.getName()</code>, löst eine <code>NullPointerException</code> aus. Übersetzen lässt sich der Code problemlos.</div>
   </div>
-  <div class="quiz-frage" data-multi="1">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 2</span> Was trifft auf <code>a == b</code> zu, wenn <code>a</code> und <code>b</code> Objektreferenzen sind?</p>
-    <p class="quiz-hint">Mehrere Antworten sind richtig.</p>
     <ul class="quiz-opts">
       <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-9-2"> <span>Es prüft, ob beide Objekte dieselben Attributwerte haben.</span></label></li>
       <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-9-2"> <span>Es prüft, ob beide Variablen auf dasselbe Objekt verweisen.</span></label></li>
@@ -1123,21 +1121,20 @@ void testEinstellen() {
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Bei Referenzen prüft <code>==</code>, ob beide Variablen auf dasselbe Objekt verweisen – nicht, ob die Inhalte gleich sind. Inhalte vergleicht man mit <code>equals</code>, wie man es von Strings kennt.</div>
   </div>
-  <div class="quiz-frage" data-multi="0">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 3</span> Eine Klasse <code>Kunde</code> hat keine Methode <code>toString</code>. Was gibt <code>System.out.println(new Kunde("Anna"));</code> aus?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-9-3"> <span>Etwas wie <code>Kunde@1b6d3586</code>: Klassenname und Hashcode des Objekts.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-9-3"> <span>Anna</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-9-3"> <span>Nichts, der Code übersetzt nicht.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-9-3"> <span>Alle Attribute mit ihren Werten.</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-9-3"> <span>Etwas wie <code>Kunde@1b6d3586</code>: Klassenname und Hashcode des Objekts.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-9-3"> <span>Anna</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-9-3"> <span>Nichts, der Code übersetzt nicht.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-9-3"> <span>Alle Attribute mit ihren Werten.</span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Ohne eigene <code>toString</code>-Methode weiß Java nicht, wie das Objekt als Text aussehen soll, und gibt Klassenname, <code>@</code> und Hashcode aus. Mit <code>public String toString()</code> bestimmt man selbst, welcher Text erscheint.</div>
   </div>
-  <div class="quiz-frage" data-multi="1">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 4</span> Auf ein Objekt verweist keine einzige Objektreferenz mehr. Welche Aussagen stimmen?</p>
-    <p class="quiz-hint">Mehrere Antworten sind richtig.</p>
     <ul class="quiz-opts">
       <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-9-4"> <span>Man muss das Objekt selbst mit einem Befehl löschen, sonst bleibt es für immer im Speicher.</span></label></li>
       <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-9-4"> <span>Das Programm kann nicht mehr auf das Objekt zugreifen.</span></label></li>
@@ -1195,7 +1192,7 @@ void testEinstellen() {
         const done = fragen.filter((f) => f.dataset.state).length;
         const ok = fragen.filter((f) => f.dataset.state === 'ok').length;
         score.textContent = done === 0
-          ? fragen.length + ' Fragen – wähle eine Antwort und prüfe sie.'
+          ? fragen.length + ' Fragen – Antworten ankreuzen und prüfen.'
           : ok + ' von ' + fragen.length + ' richtig'
             + (done < fragen.length ? ' (' + done + ' von ' + fragen.length + ' bearbeitet)' : '');
       };

@@ -796,9 +796,8 @@ public class Arbeiter extends Mitarbeiter {
         <details class="quiz-box">
 <summary><h2>Quiz</h2><span class="quiz-box-hint">4 Fragen &middot; zum Aufklappen klicken</span></summary>
 <div class="quiz" id="quiz-19">
-  <div class="quiz-frage" data-multi="1">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 1</span> Welche Probleme löst Vererbung?</p>
-    <p class="quiz-hint">Mehrere Antworten sind richtig.</p>
     <ul class="quiz-opts">
       <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-19-1"> <span>Attribute können nicht mehr <code>private</code> sein.</span></label></li>
       <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-19-1"> <span>Gemeinsame Attribute und Methoden mehrerer Klassen stehen nur einmal in einer Basisklasse statt dupliziert in jeder Klasse.</span></label></li>
@@ -809,37 +808,37 @@ public class Arbeiter extends Mitarbeiter {
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Gemeinsame Attribute und Methoden mehrerer Klassen stehen nur einmal in einer Basisklasse statt dupliziert in jeder Klasse. Eine Änderung an der gemeinsamen Logik macht man deshalb nur an einer Stelle. Schneller werden Programme dadurch nicht.</div>
   </div>
-  <div class="quiz-frage" data-multi="0">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 2</span> Was muss im Konstruktor einer Unterklasse als erste Anweisung stehen, wenn die Basisklasse keinen parameterlosen Konstruktor hat?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-19-2"> <span><code>new Basisklasse()</code></span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-19-2"> <span><code>this()</code></span></label></li>
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-19-2"> <span>ein Aufruf <code>super(&hellip;)</code> mit passenden Argumenten</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-19-2"> <span><code>@Override</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-19-2"> <span><code>new Basisklasse()</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-19-2"> <span><code>this()</code></span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-19-2"> <span>ein Aufruf <code>super(&hellip;)</code> mit passenden Argumenten</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-19-2"> <span><code>@Override</code></span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Zuerst wird der Teil der Basisklasse aufgebaut. Fehlt der <code>super</code>-Aufruf, versucht Java einen parameterlosen Basiskonstruktor zu verwenden &ndash; gibt es keinen, übersetzt der Code nicht.</div>
   </div>
-  <div class="quiz-frage" data-multi="0">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 3</span> <code>Tier t = new Hund(); t.lautGeben();</code> &ndash; <code>Hund</code> erbt von <code>Tier</code> und überschreibt <code>lautGeben()</code>. Welche Methode wird ausgeführt?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-19-3"> <span>die von <code>Hund</code>, weil das Objekt ein Hund ist</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-19-3"> <span>die von <code>Tier</code>, weil die Variable diesen Typ hat</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-19-3"> <span>beide nacheinander</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-19-3"> <span>keine &ndash; der Compiler meldet einen Fehler</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-19-3"> <span>die von <code>Hund</code>, weil das Objekt ein Hund ist</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-19-3"> <span>die von <code>Tier</code>, weil die Variable diesen Typ hat</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-19-3"> <span>beide nacheinander</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-19-3"> <span>keine &ndash; der Compiler meldet einen Fehler</span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Das ist Polymorphismus: Entscheidend ist der Typ des Objekts zur Laufzeit, nicht der Typ der Variable. Die überschriebene Methode der Unterklasse gewinnt.</div>
   </div>
-  <div class="quiz-frage" data-multi="0">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 4</span> Was liefert <code>String s = (x &lt; 10) ? "klein" : "groß";</code> bei <code>x = 12</code>?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-19-4"> <span>einen Compilerfehler</span></label></li>
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-19-4"> <span><code>"groß"</code></span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-19-4"> <span><code>true</code></span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-19-4"> <span><code>"klein"</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-19-4"> <span>einen Compilerfehler</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-19-4"> <span><code>"groß"</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-19-4"> <span><code>true</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-19-4"> <span><code>"klein"</code></span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
@@ -892,7 +891,7 @@ public class Arbeiter extends Mitarbeiter {
         const done = fragen.filter((f) => f.dataset.state).length;
         const ok = fragen.filter((f) => f.dataset.state === 'ok').length;
         score.textContent = done === 0
-          ? fragen.length + ' Fragen – wähle eine Antwort und prüfe sie.'
+          ? fragen.length + ' Fragen – Antworten ankreuzen und prüfen.'
           : ok + ' von ' + fragen.length + ' richtig'
             + (done < fragen.length ? ' (' + done + ' von ' + fragen.length + ' bearbeitet)' : '');
       };

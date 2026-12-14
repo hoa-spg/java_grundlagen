@@ -424,21 +424,20 @@ public List&lt;Person&gt; sortiertNachGeburtsjahr() {
         <details class="quiz-box">
 <summary><h2>Quiz</h2><span class="quiz-box-hint">4 Fragen &middot; zum Aufklappen klicken</span></summary>
 <div class="quiz" id="quiz-26">
-  <div class="quiz-frage" data-multi="0">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 1</span> Wofür kann ein Lambda-Ausdruck verwendet werden?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-26-1"> <span>als kurze Implementierung eines Interfaces mit genau einer abstrakten Methode (funktionales Interface)</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-26-1"> <span>für jede beliebige Klasse</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-26-1"> <span>nur für statische Methoden</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-26-1"> <span>als Ersatz für Konstruktoren</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-26-1"> <span>als kurze Implementierung eines Interfaces mit genau einer abstrakten Methode (funktionales Interface)</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-26-1"> <span>für jede beliebige Klasse</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-26-1"> <span>nur für statische Methoden</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-26-1"> <span>als Ersatz für Konstruktoren</span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Ein Lambda wie <code>(a, b) -&gt; a.getName().compareTo(b.getName())</code> ersetzt eine eigene Klasse oder anonyme Klasse, die z.&nbsp;B. <code>Comparator</code> implementiert.</div>
   </div>
-  <div class="quiz-frage" data-multi="1">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 2</span> Welche Lambda-Ausdrücke sind gültige Kurzformen?</p>
-    <p class="quiz-hint">Mehrere Antworten sind richtig.</p>
     <ul class="quiz-opts">
       <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-26-2"> <span><code>() -&gt; System.out.println("Hallo")</code></span></label></li>
       <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-26-2"> <span><code>(a, b) -&gt; a - b</code></span></label></li>
@@ -449,21 +448,20 @@ public List&lt;Person&gt; sortiertNachGeburtsjahr() {
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Bei genau einem Parameter dürfen die Klammern entfallen, bei keinem oder mehreren nicht. Besteht der Rumpf aus einem Ausdruck, entfallen geschwungene Klammern und <code>return</code>.</div>
   </div>
-  <div class="quiz-frage" data-multi="0">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 3</span> Was bewirkt <code>liste.sort(Comparator.comparing(Person::getName));</code>?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-26-3"> <span>Es sortiert absteigend nach Alter.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-26-3"> <span>Es gibt alle Namen aus.</span></label></li>
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-26-3"> <span>Es sortiert die Liste aufsteigend nach dem Namen.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-26-3"> <span>Es entfernt alle Personen ohne Namen.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-26-3"> <span>Es sortiert absteigend nach Alter.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-26-3"> <span>Es gibt alle Namen aus.</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-26-3"> <span>Es sortiert die Liste aufsteigend nach dem Namen.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-26-3"> <span>Es entfernt alle Personen ohne Namen.</span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> <code>Comparator.comparing</code> baut einen Comparator aus einer Methode, die den Sortierschlüssel liefert. <code>Person::getName</code> ist eine Methodenreferenz, kurz für <code>p -&gt; p.getName()</code>.</div>
   </div>
-  <div class="quiz-frage" data-multi="1">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 4</span> Was trifft auf <code>liste.removeIf(p -&gt; p.getAlter() &lt; 18);</code> zu?</p>
-    <p class="quiz-hint">Mehrere Antworten sind richtig.</p>
     <ul class="quiz-opts">
       <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-26-4"> <span>Es entfernt das erste Element mit Alter unter 18.</span></label></li>
       <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-26-4"> <span>Der Lambda-Ausdruck wird für jedes Element der Liste ausgewertet.</span></label></li>
@@ -521,7 +519,7 @@ public List&lt;Person&gt; sortiertNachGeburtsjahr() {
         const done = fragen.filter((f) => f.dataset.state).length;
         const ok = fragen.filter((f) => f.dataset.state === 'ok').length;
         score.textContent = done === 0
-          ? fragen.length + ' Fragen – wähle eine Antwort und prüfe sie.'
+          ? fragen.length + ' Fragen – Antworten ankreuzen und prüfen.'
           : ok + ' von ' + fragen.length + ' richtig'
             + (done < fragen.length ? ' (' + done + ' von ' + fragen.length + ' bearbeitet)' : '');
       };

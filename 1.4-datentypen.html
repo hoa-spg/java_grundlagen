@@ -389,33 +389,32 @@ public void print() {
         <details class="quiz-box">
 <summary><h2>Quiz</h2><span class="quiz-box-hint">4 Fragen &middot; zum Aufklappen klicken</span></summary>
 <div class="quiz" id="quiz-4">
-  <div class="quiz-frage" data-multi="0">
-    <p class="quiz-q"><span class="quiz-num">Frage 1</span> Welcher Datentyp passt für eine Kommazahl wie <code>19.99</code>, wenn nichts anderes verlangt ist?</p>
+  <div class="quiz-frage">
+    <p class="quiz-q"><span class="quiz-num">Frage 1</span> Welche Datentypen passen für eine Kommazahl wie <code>19.99</code>, wenn nichts anderes verlangt ist?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-4-1"> <span><code>char</code></span></label></li>
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-4-1"> <span><code>double</code></span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-4-1"> <span><code>int</code></span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-4-1"> <span><code>boolean</code></span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-4-1"> <span><code>double</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-4-1"> <span><code>boolean</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-4-1"> <span><code>char</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-4-1"> <span><code>int</code></span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> <code>double</code> ist der Standardtyp für Kommazahlen; Literale wie <code>19.99</code> sind automatisch <code>double</code>. <code>int</code> speichert nur ganze Zahlen.</div>
   </div>
-  <div class="quiz-frage" data-multi="0">
-    <p class="quiz-q"><span class="quiz-num">Frage 2</span> Welche Zeile übersetzt <strong>nicht</strong> ohne Cast?</p>
+  <div class="quiz-frage">
+    <p class="quiz-q"><span class="quiz-num">Frage 2</span> Welche Zeilen übersetzen <strong>nicht</strong> ohne Cast?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-4-2"> <span><code>long l = 100;</code></span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-4-2"> <span><code>double e = 'a';</code></span></label></li>
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-4-2"> <span><code>int i = 7.9;</code></span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-4-2"> <span><code>double d = 5;</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-4-2"> <span><code>double e = 'a';</code></span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-4-2"> <span><code>int i = 7.9;</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-4-2"> <span><code>long l = 100;</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-4-2"> <span><code>double d = 5;</code></span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Von <code>double</code> nach <code>int</code> geht Information verloren (die Nachkommastellen), daher verlangt Java einen ausdrücklichen Cast: <code>int i = (int) 7.9;</code> ergibt 7. Erweiternde Konvertierungen wie <code>int</code> &rarr; <code>double</code> passieren automatisch.</div>
   </div>
-  <div class="quiz-frage" data-multi="1">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 3</span> Welche Typen sind <strong>primitive</strong> Datentypen?</p>
-    <p class="quiz-hint">Mehrere Antworten sind richtig.</p>
     <ul class="quiz-opts">
       <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-4-3"> <span><code>char</code></span></label></li>
       <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-4-3"> <span><code>String</code></span></label></li>
@@ -426,13 +425,13 @@ public void print() {
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Java hat acht primitive Typen (<code>byte</code>, <code>short</code>, <code>int</code>, <code>long</code>, <code>float</code>, <code>double</code>, <code>char</code>, <code>boolean</code>), alle klein geschrieben. <code>String</code> ist eine Klasse und damit ein Referenzdatentyp.</div>
   </div>
-  <div class="quiz-frage" data-multi="0">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 4</span> Was bedeutet <code>Kunde k = null;</code>?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-4-4"> <span>Die Variable <code>k</code> verweist auf kein Objekt.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-4-4"> <span>Es wird ein Kunde mit leeren Werten erzeugt.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-4-4"> <span>Die Variable <code>k</code> hat den Wert 0.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-4-4"> <span>Ein bestehender Kunde wird gelöscht.</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-4-4"> <span>Die Variable <code>k</code> verweist auf kein Objekt.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-4-4"> <span>Es wird ein Kunde mit leeren Werten erzeugt.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-4-4"> <span>Die Variable <code>k</code> hat den Wert 0.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-4-4"> <span>Ein bestehender Kunde wird gelöscht.</span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
@@ -485,7 +484,7 @@ public void print() {
         const done = fragen.filter((f) => f.dataset.state).length;
         const ok = fragen.filter((f) => f.dataset.state === 'ok').length;
         score.textContent = done === 0
-          ? fragen.length + ' Fragen – wähle eine Antwort und prüfe sie.'
+          ? fragen.length + ' Fragen – Antworten ankreuzen und prüfen.'
           : ok + ' von ' + fragen.length + ' richtig'
             + (done < fragen.length ? ' (' + done + ' von ' + fragen.length + ' bearbeitet)' : '');
       };

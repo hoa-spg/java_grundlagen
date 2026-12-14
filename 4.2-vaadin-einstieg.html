@@ -559,45 +559,44 @@ vaadin.launch-browser=true</code></pre>
         <details class="quiz-box">
 <summary><h2>Quiz</h2><span class="quiz-box-hint">4 Fragen &middot; zum Aufklappen klicken</span></summary>
 <div class="quiz" id="quiz-31">
-  <div class="quiz-frage" data-multi="0">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 1</span> Wozu dient die Annotation <code>@Route("kunden")</code> an einer View-Klasse?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-31-1"> <span>Sie startet die Anwendung.</span></label></li>
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-31-1"> <span>Sie macht die View unter der URL <code>/kunden</code> erreichbar.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-31-1"> <span>Sie verbindet die View mit der Datenbank.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-31-1"> <span>Sie legt die Farbe der Seite fest.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-31-1"> <span>Sie startet die Anwendung.</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-31-1"> <span>Sie macht die View unter der URL <code>/kunden</code> erreichbar.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-31-1"> <span>Sie verbindet die View mit der Datenbank.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-31-1"> <span>Sie legt die Farbe der Seite fest.</span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Vaadin sucht beim Start alle Klassen mit <code>@Route</code> und ordnet sie den angegebenen Pfaden zu. <code>@PageTitle</code> legt den Titel im Browser-Tab fest.</div>
   </div>
-  <div class="quiz-frage" data-multi="0">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 2</span> Welche Aufgabe hat das <code>MainLayout</code>?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-31-2"> <span>Es enthält die <code>main</code>-Methode.</span></label></li>
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-31-2"> <span>Es ist der gemeinsame Rahmen aller Seiten, z.&nbsp;B. mit Kopfzeile und Navigationsmenü.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-31-2"> <span>Es ersetzt die <code>pom.xml</code>.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-31-2"> <span>Es enthält die Model-Klassen.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-31-2"> <span>Es enthält die <code>main</code>-Methode.</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-31-2"> <span>Es ist der gemeinsame Rahmen aller Seiten, z.&nbsp;B. mit Kopfzeile und Navigationsmenü.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-31-2"> <span>Es ersetzt die <code>pom.xml</code>.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-31-2"> <span>Es enthält die Model-Klassen.</span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Views, die das <code>MainLayout</code> als Layout angeben, werden in dessen Inhaltsbereich angezeigt. So sieht jede Seite gleich aus und das Menü muss nur einmal gebaut werden.</div>
   </div>
-  <div class="quiz-frage" data-multi="0">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 3</span> Wie reagiert ein Button in Vaadin auf einen Klick?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-31-3"> <span>gar nicht, Buttons sind nur Dekoration</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-31-3"> <span>mit einem <code>onclick</code>-Attribut in HTML</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-31-3"> <span>mit einer <code>while</code>-Schleife, die auf den Klick wartet</span></label></li>
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-31-3"> <span>mit einem Click-Listener, meist als Lambda: <code>button.addClickListener(e -&gt; &hellip;)</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-31-3"> <span>gar nicht, Buttons sind nur Dekoration</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-31-3"> <span>mit einem <code>onclick</code>-Attribut in HTML</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-31-3"> <span>mit einer <code>while</code>-Schleife, die auf den Klick wartet</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-31-3"> <span>mit einem Click-Listener, meist als Lambda: <code>button.addClickListener(e -&gt; &hellip;)</code></span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Der Lambda-Ausdruck implementiert das Listener-Interface. Vaadin ruft ihn am Server auf, sobald im Browser geklickt wird.</div>
   </div>
-  <div class="quiz-frage" data-multi="1">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 4</span> Wie startet man eine Vaadin-Anwendung auf Basis von Spring Boot lokal, und wo sieht man sie?</p>
-    <p class="quiz-hint">Mehrere Antworten sind richtig.</p>
     <ul class="quiz-opts">
       <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-31-4"> <span>Danach öffnet man im Browser <code>localhost:8080</code>.</span></label></li>
       <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-31-4"> <span>Man startet die Klasse mit der <code>main</code>-Methode oder <code>mvn spring-boot:run</code>.</span></label></li>
@@ -655,7 +654,7 @@ vaadin.launch-browser=true</code></pre>
         const done = fragen.filter((f) => f.dataset.state).length;
         const ok = fragen.filter((f) => f.dataset.state === 'ok').length;
         score.textContent = done === 0
-          ? fragen.length + ' Fragen – wähle eine Antwort und prüfe sie.'
+          ? fragen.length + ' Fragen – Antworten ankreuzen und prüfen.'
           : ok + ' von ' + fragen.length + ' richtig'
             + (done < fragen.length ? ' (' + done + ' von ' + fragen.length + ' bearbeitet)' : '');
       };

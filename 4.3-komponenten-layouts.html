@@ -458,21 +458,20 @@ public class CompanyView extends VerticalLayout {
         <details class="quiz-box">
 <summary><h2>Quiz</h2><span class="quiz-box-hint">4 Fragen &middot; zum Aufklappen klicken</span></summary>
 <div class="quiz" id="quiz-32">
-  <div class="quiz-frage" data-multi="0">
-    <p class="quiz-q"><span class="quiz-num">Frage 1</span> Welche Vaadin-Komponente passt für die Eingabe einer ganzen Zahl?</p>
+  <div class="quiz-frage">
+    <p class="quiz-q"><span class="quiz-num">Frage 1</span> Welche Vaadin-Komponenten passen für die Eingabe einer ganzen Zahl?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-32-1"> <span><code>Checkbox</code></span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-32-1"> <span><code>Button</code></span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-32-1"> <span><code>TextArea</code></span></label></li>
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-32-1"> <span><code>IntegerField</code></span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-32-1"> <span><code>IntegerField</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-32-1"> <span><code>Checkbox</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-32-1"> <span><code>TextArea</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-32-1"> <span><code>Button</code></span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Ein <code>IntegerField</code> akzeptiert nur ganze Zahlen und liefert den Wert als <code>Integer</code>. Für Text gibt es <code>TextField</code>, für Ja/Nein die <code>Checkbox</code>.</div>
   </div>
-  <div class="quiz-frage" data-multi="1">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 2</span> Wie ordnen <code>VerticalLayout</code> und <code>HorizontalLayout</code> ihre Komponenten an?</p>
-    <p class="quiz-hint">Mehrere Antworten sind richtig.</p>
     <ul class="quiz-opts">
       <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-32-2"> <span><code>HorizontalLayout</code> ordnet sie nebeneinander an.</span></label></li>
       <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-32-2"> <span><code>VerticalLayout</code> ordnet sie untereinander an.</span></label></li>
@@ -483,9 +482,8 @@ public class CompanyView extends VerticalLayout {
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> <code>VerticalLayout</code> ordnet seine Komponenten untereinander an, <code>HorizontalLayout</code> nebeneinander – wie die Namen sagen.</div>
   </div>
-  <div class="quiz-frage" data-multi="1">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 3</span> Was ist das Besondere an einem <code>FormLayout</code>?</p>
-    <p class="quiz-hint">Mehrere Antworten sind richtig.</p>
     <ul class="quiz-opts">
       <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-32-3"> <span>Es ordnet Eingabefelder in Spalten an.</span></label></li>
       <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-32-3"> <span>Es passt die Anzahl der Spalten an die Fensterbreite an (responsive).</span></label></li>
@@ -496,13 +494,13 @@ public class CompanyView extends VerticalLayout {
     <p class="quiz-feedback" hidden></p>
     <div class="quiz-erklaerung" hidden><strong>Erkl&auml;rung:</strong> Ein <code>FormLayout</code> ordnet Eingabefelder in Spalten an und passt die Anzahl der Spalten an die Fensterbreite an (responsive). Speichern oder Prüfen der Eingaben übernimmt es nicht.</div>
   </div>
-  <div class="quiz-frage" data-multi="0">
+  <div class="quiz-frage">
     <p class="quiz-q"><span class="quiz-num">Frage 4</span> Wie kommen die Werte aus einem Formular ohne <code>Binder</code> in ein Model-Objekt?</p>
     <ul class="quiz-opts">
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-32-4"> <span>über die <code>pom.xml</code></span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-32-4"> <span>automatisch, sobald man tippt</span></label></li>
-      <li class="quiz-opt" data-correct="1"><label><input type="radio" name="quiz-32-4"> <span>Man liest jeden Wert mit <code>getValue()</code> und übergibt ihn an die passende Set-Methode des Objekts.</span></label></li>
-      <li class="quiz-opt" data-correct="0"><label><input type="radio" name="quiz-32-4"> <span>mit <code>System.out.println</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-32-4"> <span>über die <code>pom.xml</code></span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-32-4"> <span>automatisch, sobald man tippt</span></label></li>
+      <li class="quiz-opt" data-correct="1"><label><input type="checkbox" name="quiz-32-4"> <span>Man liest jeden Wert mit <code>getValue()</code> und übergibt ihn an die passende Set-Methode des Objekts.</span></label></li>
+      <li class="quiz-opt" data-correct="0"><label><input type="checkbox" name="quiz-32-4"> <span>mit <code>System.out.println</code></span></label></li>
     </ul>
     <div class="quiz-actions"><button type="button" class="quiz-check" disabled>Antwort pr&uuml;fen</button><button type="button" class="quiz-reveal">L&ouml;sung zeigen</button></div>
     <p class="quiz-feedback" hidden></p>
@@ -555,7 +553,7 @@ public class CompanyView extends VerticalLayout {
         const done = fragen.filter((f) => f.dataset.state).length;
         const ok = fragen.filter((f) => f.dataset.state === 'ok').length;
         score.textContent = done === 0
-          ? fragen.length + ' Fragen – wähle eine Antwort und prüfe sie.'
+          ? fragen.length + ' Fragen – Antworten ankreuzen und prüfen.'
           : ok + ' von ' + fragen.length + ' richtig'
             + (done < fragen.length ? ' (' + done + ' von ' + fragen.length + ' bearbeitet)' : '');
       };
