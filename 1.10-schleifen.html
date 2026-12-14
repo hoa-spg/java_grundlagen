@@ -979,7 +979,181 @@ public void printHalbGefuellt() {
     <span class="aufgabe-title">Rechteck und Christbaum</span>
   </div>
   <p>Mit Schleifen werden Muster auf die Konsole gezeichnet: zuerst ein Rechteck mit Offset, Rand- und Füllzeichen (aufgebaut aus Methoden für einzelne Linien), dann ein Christbaum mit Kugeln und Kerzen, die zufällig verteilt sind (Zufallszahlen: Lektion 1.8).</p>
-            <p class="mb-0"><a href="uebungen/lektion-1.10-uebung-6-rechteck-christbaum.pdf" target="_blank">&#128196; Übung 1.10-6 (PDF)</a></p>
+            <p><a href="uebungen/lektion-1.10-uebung-6-rechteck-christbaum.pdf" target="_blank">&#128196; Übung 1.10-6 (PDF)</a></p>
+            <p>Die Lösung zum Rechteck ist die Methode <code>zeichneRechteck</code> aus Abschnitt 4. Beim Christbaum liefert die Klasse <code>ZeichenTools</code> einzelne Linien als String, <code>Christbaum</code> setzt sie zusammen:</p>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – ZeichenTools.java</span> <span class="code-collapse-hint">Code anzeigen (40 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – ZeichenTools.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">import java.util.Random;
+
+public class ZeichenTools {
+
+    private Random rnd;
+
+    public ZeichenTools() {
+        rnd = new Random();
+    }
+
+    // Linie aus lauter gleichen Zeichen; vor jedem Zeichen steht ein
+    // Leerzeichen, damit die Zeichnung nicht zu schmal wirkt
+    public String erzeugeLinie(int laenge, char zeichen) {
+        String linie = "";
+        for (int i = 0; i &lt; laenge; i++) {
+            linie += " " + zeichen;
+        }
+        return linie;
+    }
+
+    // Linie mit Kugeln und Kerzen, Wahrscheinlichkeiten in Prozent;
+    // das erste und das letzte Zeichen bleiben immer ein Zweig
+    public String erzeugeAst(int laenge, char zweig, int prozentKugel,
+                             int prozentKerze) {
+        String linie = "";
+        for (int i = 0; i &lt; laenge; i++) {
+            int zufall = rnd.nextInt(100);   // 0 bis 99
+            if (i == 0 || i == laenge - 1) {
+                linie += " " + zweig;
+            } else if (zufall &lt; prozentKugel) {
+                linie += " o";
+            } else if (zufall &lt; prozentKugel + prozentKerze) {
+                linie += " i";
+            } else {
+                linie += " " + zweig;
+            }
+        }
+        return linie;
+    }
+}</code></pre>
+</div>
+</details>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – Christbaum.java</span> <span class="code-collapse-hint">Code anzeigen (95 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – Christbaum.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">public class Christbaum {
+
+    private int hoehe;          // Zeilen ohne Stamm
+    private int anzahlAeste;
+    private int prozentKugel;
+    private int prozentKerze;
+    private ZeichenTools tools;
+
+    public Christbaum() {
+        this.hoehe = 15;
+        this.anzahlAeste = 2;
+        setWahrscheinlichkeiten(10, 10);
+        tools = new ZeichenTools();
+    }
+
+    public Christbaum(int hoehe, int anzahlAeste) {
+        this.hoehe = 15;        // Standardwerte, falls die
+        this.anzahlAeste = 2;   // Parameter ungueltig sind
+        setGroesse(hoehe, anzahlAeste);
+        setWahrscheinlichkeiten(10, 10);
+        tools = new ZeichenTools();
+    }
+
+    public int getHoehe() {
+        return hoehe;
+    }
+
+    public int getAnzahlAeste() {
+        return anzahlAeste;
+    }
+
+    // Hoehe und Anzahl der Aeste haengen zusammen und werden deshalb
+    // gemeinsam geprueft: Jeder Ast braucht mehr als 6 Zeilen
+    public void setGroesse(int hoehe, int anzahlAeste) {
+        if (anzahlAeste &gt; 0 &amp;&amp; hoehe &gt; 6 * anzahlAeste) {
+            this.hoehe = hoehe;
+            this.anzahlAeste = anzahlAeste;
+        } else {
+            System.out.println("Fehler: " + anzahlAeste
+                    + " Aeste sind bei Hoehe " + hoehe + " nicht moeglich");
+        }
+    }
+
+    public void setWahrscheinlichkeiten(int prozentKugel, int prozentKerze) {
+        if (prozentKugel &gt;= 0 &amp;&amp; prozentKerze &gt;= 0
+            &amp;&amp; prozentKugel + prozentKerze &lt;= 100)
+        {
+            this.prozentKugel = prozentKugel;
+            this.prozentKerze = prozentKerze;
+        } else {
+            System.out.println("Fehler: ungueltige Wahrscheinlichkeiten: "
+                    + prozentKugel + ", " + prozentKerze);
+        }
+    }
+
+    // offset = Abstand von links
+    public void zeichnen(int offset) {
+        if (offset &gt;= 0) {
+            zeichneAeste(offset);
+            zeichneStamm(offset);
+        } else {
+            System.out.println("Fehler: ungueltiger Offset: " + offset);
+        }
+    }
+
+    private void zeichneAeste(int offset) {
+        // Zeilen pro Ast, aufgerundet
+        int astHoehe = (hoehe + anzahlAeste - 1) / anzahlAeste;
+        int breite = 1;
+        int zeileImAst = 0;
+
+        for (int zeile = 0; zeile &lt; hoehe; zeile++) {
+            if (zeileImAst == astHoehe) {   // hier beginnt ein neuer Ast
+                breite -= 6;
+                zeileImAst = 0;
+            }
+            int abstand = offset + hoehe - 1 - breite / 2;
+            System.out.print(tools.erzeugeLinie(abstand, ' '));
+            System.out.println(tools.erzeugeAst(breite, '*',
+                    prozentKugel, prozentKerze));
+            breite += 2;
+            zeileImAst++;
+        }
+    }
+
+    // der Stamm ist zwei Zeilen hoch, seine Breite haengt von der Hoehe ab
+    private void zeichneStamm(int offset) {
+        int radius = hoehe / 8;
+        int abstand = offset + hoehe - 1 - radius;
+        for (int i = 0; i &lt; 2; i++) {
+            System.out.print(tools.erzeugeLinie(abstand, ' '));
+            System.out.println(tools.erzeugeLinie(2 * radius + 1, 'I'));
+        }
+    }
+}</code></pre>
+</div>
+</details>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – TestChristbaum.java</span> <span class="code-collapse-hint">Code anzeigen (11 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – TestChristbaum.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">void main() {
+    Christbaum baum = new Christbaum(16, 2);
+    baum.zeichnen(3);
+
+    baum.setGroesse(28, 4);
+    baum.setWahrscheinlichkeiten(20, 10);   // mehr Kugeln
+    baum.zeichnen(0);
+
+    baum.setGroesse(10, 5);                 // Fehler, Baum bleibt gleich
+    baum.setWahrscheinlichkeiten(80, 50);   // Fehler
+}</code></pre>
+</div>
+</details>
 </div>
           <div class="aufgabe">
   <div class="aufgabe-header">
@@ -995,7 +1169,178 @@ public void printHalbGefuellt() {
     <span class="aufgabe-title">Würfeln</span>
   </div>
   <p>Wahrscheinlichkeiten beim Würfeln mit drei Würfeln werden durch Simulation ermittelt (Zufallszahlen: Lektion 1.8): 3er-Pasch, 3er-Pasch mit Sechsen und die durchschnittliche Anzahl an Würfen bis dahin.</p>
-            <p class="mb-0"><a href="uebungen/lektion-1.10-uebung-8-wuerfeln.pdf" target="_blank">&#128196; Übung 1.10-8 (PDF)</a></p>
+            <p><a href="uebungen/lektion-1.10-uebung-8-wuerfeln.pdf" target="_blank">&#128196; Übung 1.10-8 (PDF)</a></p>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – Wuerfel.java</span> <span class="code-collapse-hint">Code anzeigen (20 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – Wuerfel.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">import java.util.Random;
+
+public class Wuerfel {
+
+    private int augenzahl;
+    private Random rnd;
+
+    public Wuerfel() {
+        rnd = new Random();
+        wuerfeln();
+    }
+
+    public void wuerfeln() {
+        augenzahl = 1 + rnd.nextInt(6);   // 1 bis 6
+    }
+
+    public int getAugenzahl() {
+        return augenzahl;
+    }
+}</code></pre>
+</div>
+</details>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – Wurf.java</span> <span class="code-collapse-hint">Code anzeigen (28 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – Wurf.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">// ein Wurf mit drei Wuerfeln gleichzeitig
+public class Wurf {
+
+    private Wuerfel w1;
+    private Wuerfel w2;
+    private Wuerfel w3;
+
+    public Wurf() {
+        w1 = new Wuerfel();
+        w2 = new Wuerfel();
+        w3 = new Wuerfel();
+    }
+
+    public void wuerfeln() {
+        w1.wuerfeln();
+        w2.wuerfeln();
+        w3.wuerfeln();
+    }
+
+    public boolean isDreierPasch() {
+        return w1.getAugenzahl() == w2.getAugenzahl()
+                &amp;&amp; w2.getAugenzahl() == w3.getAugenzahl();
+    }
+
+    public boolean isSechserPasch() {
+        return isDreierPasch() &amp;&amp; w1.getAugenzahl() == 6;
+    }
+}</code></pre>
+</div>
+</details>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – WuerfelSimulator.java</span> <span class="code-collapse-hint">Code anzeigen (63 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – WuerfelSimulator.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">public class WuerfelSimulator {
+
+    private int anzahlVersuche;
+    private Wurf wurf;
+
+    public WuerfelSimulator(int anzahlVersuche) {
+        this.anzahlVersuche = 1000;   // Standardwert
+        setAnzahlVersuche(anzahlVersuche);
+        wurf = new Wurf();
+    }
+
+    public void setAnzahlVersuche(int anzahlVersuche) {
+        if (anzahlVersuche &gt; 0) {
+            this.anzahlVersuche = anzahlVersuche;
+        } else {
+            System.out.println("Fehler: ungueltige Anzahl: " + anzahlVersuche);
+        }
+    }
+
+    // Frage 1: relative Haeufigkeit = Anzahl der Treffer / Anzahl der Versuche
+    public double wahrscheinlichkeitDreierPasch() {
+        int treffer = 0;
+        for (int i = 0; i &lt; anzahlVersuche; i++) {
+            wurf.wuerfeln();
+            if (wurf.isDreierPasch()) {
+                treffer++;
+            }
+        }
+        return (double) treffer / anzahlVersuche;
+    }
+
+    // Frage 2
+    public double wahrscheinlichkeitSechserPasch() {
+        int treffer = 0;
+        for (int i = 0; i &lt; anzahlVersuche; i++) {
+            wurf.wuerfeln();
+            if (wurf.isSechserPasch()) {
+                treffer++;
+            }
+        }
+        return (double) treffer / anzahlVersuche;
+    }
+
+    // ein einzelner Versuch zu Frage 3: so lange wuerfeln, bis der
+    // Sechser-Pasch kommt. Mindestens ein Wurf ist noetig, also do-while
+    private int wuerfeBisSechserPasch() {
+        int anzahl = 0;
+        do {
+            wurf.wuerfeln();
+            anzahl++;
+        } while (!wurf.isSechserPasch());
+        return anzahl;
+    }
+
+    // Frage 3: Mittelwert ueber viele Versuche
+    public double durchschnittBisSechserPasch() {
+        long summe = 0;   // die Summe kann fuer int zu gross werden
+        for (int i = 0; i &lt; anzahlVersuche; i++) {
+            summe += wuerfeBisSechserPasch();
+        }
+        return (double) summe / anzahlVersuche;
+    }
+}</code></pre>
+</div>
+</details>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – TestWuerfelSimulator.java</span> <span class="code-collapse-hint">Code anzeigen (11 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – TestWuerfelSimulator.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">void main() {
+    WuerfelSimulator sim = new WuerfelSimulator(1000000);
+    System.out.println("3er-Pasch:             "
+            + sim.wahrscheinlichkeitDreierPasch());    // ca. 0.0278 (1/36)
+    System.out.println("3er-Pasch mit Sechsen: "
+            + sim.wahrscheinlichkeitSechserPasch());   // ca. 0.0046 (1/216)
+
+    sim.setAnzahlVersuche(100000);
+    System.out.println("Würfe bis dahin:       "
+            + sim.durchschnittBisSechserPasch());      // ca. 216
+}</code></pre>
+</div>
+</details>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – Ausgabe (bei jedem Start etwas anders)</span> <span class="code-collapse-hint">Code anzeigen (3 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – Ausgabe (bei jedem Start etwas anders)</span>
+    <span class="code-lang">Text</span>
+  </div>
+  <pre><code class="language-plaintext">3er-Pasch:             0.02749
+3er-Pasch mit Sechsen: 0.00461
+Würfe bis dahin:       216.82727</code></pre>
+</div>
+</details>
+            <p class="mb-0">Für Interessierte: Den Durchschnitt bei der dritten Frage kann man auch exakt ausrechnen: <a href="uebungen/lektion-1.10-uebung-8-wuerfeln-rechnung.pdf" target="_blank">&#128196; Rechnung zu 1.10-8 (PDF)</a></p>
 </div>
         </div>
 </div>
