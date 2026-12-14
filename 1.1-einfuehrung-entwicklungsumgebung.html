@@ -106,6 +106,7 @@
           <li><a class="lernziel-link" href="#abschnitt-4">IntelliJ IDEA für den Unterricht einrichten: KI-Vorschläge aus, Autovervollständigung nur auf Abruf<span class="lernziel-ziel">Abschnitt 4</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-5">ein Projekt und eine Klasse anlegen und übersetzen<span class="lernziel-ziel">Abschnitt 5</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-6">mit der <em>Object Workbench</em> Objekte erzeugen, Methoden aufrufen und Attributwerte beobachten<span class="lernziel-ziel">Abschnitt 6</span></a></li>
+          <li class="lernziel-uebungen"><a class="lernziel-link" href="#uebungen">Quiz<span class="lernziel-ziel">4 Fragen</span></a></li>
         </ul>
       </section>
 
@@ -389,7 +390,7 @@ public class Mitarbeiter {
 </details>
       </section>
 
-      <section class="section section-quiz">
+      <section class="section section-quiz" id="uebungen">
         <details class="quiz-box">
 <summary><h2>Quiz</h2><span class="quiz-box-hint">4 Fragen &middot; zum Aufklappen klicken</span></summary>
 <div class="quiz" id="quiz-1">
@@ -477,6 +478,12 @@ public class Mitarbeiter {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       localStorage.setItem('kurs-theme', next);
       applyTheme(next);
+    });
+    // Gibt es nur ein Quiz (keine Aufgaben), klappt der Link in den Lernzielen es gleich auf
+    const uebLink = document.querySelector('.lernziel-link[href="#uebungen"]');
+    if (uebLink) uebLink.addEventListener('click', () => {
+      const box = document.querySelector('#uebungen > .quiz-box');
+      if (box) box.open = true;
     });
     hljs.highlightAll();
   </script>

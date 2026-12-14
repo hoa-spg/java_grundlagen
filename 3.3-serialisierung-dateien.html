@@ -106,6 +106,7 @@
           <li><a class="lernziel-link" href="#abschnitt-1">das Marker-Interface <code>Serializable</code>, <code>transient</code> und <code>serialVersionUID</code> einsetzen<span class="lernziel-ziel">Abschnitt 1</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-3">Textdateien im CSV-Format mit <code>BufferedWriter</code>/<code>BufferedReader</code> schreiben und einlesen<span class="lernziel-ziel">Abschnitt 3</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-3">technische Exceptions in fachliche Exceptions umwandeln<span class="lernziel-ziel">Abschnitt 3</span></a></li>
+          <li class="lernziel-uebungen"><a class="lernziel-link" href="#uebungen">Quiz<span class="lernziel-ziel">4 Fragen</span></a></li>
         </ul>
       </section>
 
@@ -531,7 +532,7 @@ Angestellter;Eva Maier;1995;18;38;Ueberstundenpauschale</code></pre>
 </details>
       </section>
 
-      <section class="section section-quiz">
+      <section class="section section-quiz" id="uebungen">
         <details class="quiz-box">
 <summary><h2>Quiz</h2><span class="quiz-box-hint">4 Fragen &middot; zum Aufklappen klicken</span></summary>
 <div class="quiz" id="quiz-24">
@@ -619,6 +620,12 @@ Angestellter;Eva Maier;1995;18;38;Ueberstundenpauschale</code></pre>
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       localStorage.setItem('kurs-theme', next);
       applyTheme(next);
+    });
+    // Gibt es nur ein Quiz (keine Aufgaben), klappt der Link in den Lernzielen es gleich auf
+    const uebLink = document.querySelector('.lernziel-link[href="#uebungen"]');
+    if (uebLink) uebLink.addEventListener('click', () => {
+      const box = document.querySelector('#uebungen > .quiz-box');
+      if (box) box.open = true;
     });
     hljs.highlightAll();
   </script>

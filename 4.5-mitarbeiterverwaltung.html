@@ -106,6 +106,7 @@
           <li><a class="lernziel-link" href="#abschnitt-3">mit <code>CustomField</code> eine eigene, bindbare Komponente erstellen<span class="lernziel-ziel">Abschnitt 3</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-2">Neuanlage (INSERT) und Änderung (UPDATE) in einem Formular unterscheiden<span class="lernziel-ziel">Abschnitt 2</span></a></li>
           <li><a class="lernziel-link" href="#projektschritt">Dateien im Browser hochladen und am Server einlesen<span class="lernziel-ziel">Projektschritt</span></a></li>
+          <li class="lernziel-uebungen"><a class="lernziel-link" href="#uebungen">Quiz<span class="lernziel-ziel">4 Fragen</span></a></li>
         </ul>
       </section>
 
@@ -786,7 +787,7 @@ public class CompanyView extends VerticalLayout {
 </details>
       </section>
 
-      <section class="section section-quiz">
+      <section class="section section-quiz" id="uebungen">
         <details class="quiz-box">
 <summary><h2>Quiz</h2><span class="quiz-box-hint">4 Fragen &middot; zum Aufklappen klicken</span></summary>
 <div class="quiz" id="quiz-34">
@@ -874,6 +875,12 @@ public class CompanyView extends VerticalLayout {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       localStorage.setItem('kurs-theme', next);
       applyTheme(next);
+    });
+    // Gibt es nur ein Quiz (keine Aufgaben), klappt der Link in den Lernzielen es gleich auf
+    const uebLink = document.querySelector('.lernziel-link[href="#uebungen"]');
+    if (uebLink) uebLink.addEventListener('click', () => {
+      const box = document.querySelector('#uebungen > .quiz-box');
+      if (box) box.open = true;
     });
     hljs.highlightAll();
   </script>

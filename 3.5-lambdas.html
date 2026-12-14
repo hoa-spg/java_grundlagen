@@ -104,6 +104,7 @@
           <li><a class="lernziel-link" href="#abschnitt-2">die Kurzformen von Lambda-Ausdrücken lesen und schreiben<span class="lernziel-ziel">Abschnitt 2</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-3">Listen mit Lambdas bzw. <code>Comparator.comparing</code> nach beliebigen Kriterien sortieren<span class="lernziel-ziel">Abschnitt 3</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-4">Methodenreferenzen lesen und Lambdas mit <code>forEach</code> und <code>removeIf</code> einsetzen<span class="lernziel-ziel">Abschnitt 4</span></a></li>
+          <li class="lernziel-uebungen"><a class="lernziel-link" href="#uebungen">Quiz<span class="lernziel-ziel">4 Fragen</span></a></li>
         </ul>
       </section>
 
@@ -420,7 +421,7 @@ public List&lt;Person&gt; sortiertNachGeburtsjahr() {
 </details>
       </section>
 
-      <section class="section section-quiz">
+      <section class="section section-quiz" id="uebungen">
         <details class="quiz-box">
 <summary><h2>Quiz</h2><span class="quiz-box-hint">4 Fragen &middot; zum Aufklappen klicken</span></summary>
 <div class="quiz" id="quiz-26">
@@ -508,6 +509,12 @@ public List&lt;Person&gt; sortiertNachGeburtsjahr() {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       localStorage.setItem('kurs-theme', next);
       applyTheme(next);
+    });
+    // Gibt es nur ein Quiz (keine Aufgaben), klappt der Link in den Lernzielen es gleich auf
+    const uebLink = document.querySelector('.lernziel-link[href="#uebungen"]');
+    if (uebLink) uebLink.addEventListener('click', () => {
+      const box = document.querySelector('#uebungen > .quiz-box');
+      if (box) box.open = true;
     });
     hljs.highlightAll();
   </script>

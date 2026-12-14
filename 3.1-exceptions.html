@@ -106,6 +106,7 @@
           <li><a class="lernziel-link" href="#abschnitt-3">Exceptions mit <code>try</code>/<code>catch</code> fangen und mit <code>getMessage()</code> auswerten<span class="lernziel-ziel">Abschnitt 3</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-4">checked und unchecked Exceptions unterscheiden<span class="lernziel-ziel">Abschnitt 4</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-5"><code>finally</code> zum Aufräumen einsetzen<span class="lernziel-ziel">Abschnitt 5</span></a></li>
+          <li class="lernziel-uebungen"><a class="lernziel-link" href="#uebungen">Quiz<span class="lernziel-ziel">4 Fragen</span></a></li>
         </ul>
       </section>
 
@@ -521,7 +522,7 @@ public Person kuendigen(String name) throws FirmaException {
 </details>
       </section>
 
-      <section class="section section-quiz">
+      <section class="section section-quiz" id="uebungen">
         <details class="quiz-box">
 <summary><h2>Quiz</h2><span class="quiz-box-hint">4 Fragen &middot; zum Aufklappen klicken</span></summary>
 <div class="quiz" id="quiz-22">
@@ -609,6 +610,12 @@ public Person kuendigen(String name) throws FirmaException {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       localStorage.setItem('kurs-theme', next);
       applyTheme(next);
+    });
+    // Gibt es nur ein Quiz (keine Aufgaben), klappt der Link in den Lernzielen es gleich auf
+    const uebLink = document.querySelector('.lernziel-link[href="#uebungen"]');
+    if (uebLink) uebLink.addEventListener('click', () => {
+      const box = document.querySelector('#uebungen > .quiz-box');
+      if (box) box.open = true;
     });
     hljs.highlightAll();
   </script>

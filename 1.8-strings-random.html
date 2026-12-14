@@ -108,6 +108,7 @@
           <li><a class="lernziel-link" href="#abschnitt-5">den String-Pool als Besonderheit von <code>String</code> beschreiben<span class="lernziel-ziel">Abschnitt 5</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-6">mit <code>import java.util.Random</code> Pseudo-Zufallszahlen erzeugen<span class="lernziel-ziel">Abschnitt 6</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-6">das aktuelle Jahr mit <code>LocalDate</code> ermitteln<span class="lernziel-ziel">Abschnitt 6</span></a></li>
+          <li class="lernziel-uebungen"><a class="lernziel-link" href="#uebungen">&Uuml;bungsaufgaben und Quiz<span class="lernziel-ziel">1 Aufgabe &middot; 4 Fragen</span></a></li>
         </ul>
       </section>
 
@@ -601,7 +602,7 @@ public void testStrings() {
 </details>
       </section>
 
-      <section class="section section-aufgaben">
+      <section class="section section-aufgaben" id="uebungen">
 <details class="fold-box">
 <summary><h2>Aufgaben</h2><span class="quiz-box-hint">1 Aufgabe &middot; zum Aufklappen klicken</span></summary>
 <div class="fold-body">
@@ -709,6 +710,12 @@ public void testStrings() {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       localStorage.setItem('kurs-theme', next);
       applyTheme(next);
+    });
+    // Gibt es nur ein Quiz (keine Aufgaben), klappt der Link in den Lernzielen es gleich auf
+    const uebLink = document.querySelector('.lernziel-link[href="#uebungen"]');
+    if (uebLink) uebLink.addEventListener('click', () => {
+      const box = document.querySelector('#uebungen > .quiz-box');
+      if (box) box.open = true;
     });
     hljs.highlightAll();
   </script>

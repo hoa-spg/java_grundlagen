@@ -106,6 +106,7 @@
           <li><a class="lernziel-link" href="#abschnitt-2">erklären, warum wiederholbare Tests besser sind als Ad-hoc-Tests per Mausklick<span class="lernziel-ziel">Abschnitt 2</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-2">eine Testklasse mit <code>main</code> in einzelne Testmethoden gliedern<span class="lernziel-ziel">Abschnitt 2</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-3">eine JUnit-Testklasse mit <code>@BeforeEach</code>, <code>@Test</code> und Assertions erstellen und ausführen<span class="lernziel-ziel">Abschnitt 3</span></a></li>
+          <li class="lernziel-uebungen"><a class="lernziel-link" href="#uebungen">Quiz<span class="lernziel-ziel">4 Fragen</span></a></li>
         </ul>
       </section>
 
@@ -479,7 +480,7 @@ public class MitarbeiterTest {
 </details>
       </section>
 
-      <section class="section section-quiz">
+      <section class="section section-quiz" id="uebungen">
         <details class="quiz-box">
 <summary><h2>Quiz</h2><span class="quiz-box-hint">4 Fragen &middot; zum Aufklappen klicken</span></summary>
 <div class="quiz" id="quiz-7">
@@ -567,6 +568,12 @@ public class MitarbeiterTest {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       localStorage.setItem('kurs-theme', next);
       applyTheme(next);
+    });
+    // Gibt es nur ein Quiz (keine Aufgaben), klappt der Link in den Lernzielen es gleich auf
+    const uebLink = document.querySelector('.lernziel-link[href="#uebungen"]');
+    if (uebLink) uebLink.addEventListener('click', () => {
+      const box = document.querySelector('#uebungen > .quiz-box');
+      if (box) box.open = true;
     });
     hljs.highlightAll();
   </script>

@@ -106,6 +106,7 @@
           <li><a class="lernziel-link" href="#abschnitt-2">Aufzählungstypen (<code>enum</code>) und <code>switch</code> einsetzen<span class="lernziel-ziel">Abschnitt 2</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-4"><code>ArrayList</code> und <code>LinkedList</code> vergleichen und <code>Set</code>/<code>Map</code> einordnen<span class="lernziel-ziel">Abschnitt 4</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-6">Boxing, Unboxing und Autoboxing mit <code>Integer</code> &amp; Co. erklären<span class="lernziel-ziel">Abschnitt 6</span></a></li>
+          <li class="lernziel-uebungen"><a class="lernziel-link" href="#uebungen">&Uuml;bungsaufgaben und Quiz<span class="lernziel-ziel">1 Aufgabe &middot; 4 Fragen</span></a></li>
         </ul>
       </section>
 
@@ -669,7 +670,7 @@ public class Firma {
 </details>
       </section>
 
-      <section class="section section-aufgaben">
+      <section class="section section-aufgaben" id="uebungen">
 <details class="fold-box">
 <summary><h2>Aufgaben</h2><span class="quiz-box-hint">1 Aufgabe &middot; zum Aufklappen klicken</span></summary>
 <div class="fold-body">
@@ -777,6 +778,12 @@ public class Firma {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       localStorage.setItem('kurs-theme', next);
       applyTheme(next);
+    });
+    // Gibt es nur ein Quiz (keine Aufgaben), klappt der Link in den Lernzielen es gleich auf
+    const uebLink = document.querySelector('.lernziel-link[href="#uebungen"]');
+    if (uebLink) uebLink.addEventListener('click', () => {
+      const box = document.querySelector('#uebungen > .quiz-box');
+      if (box) box.open = true;
     });
     hljs.highlightAll();
   </script>

@@ -1573,6 +1573,19 @@ details.fold-box > .fold-body { margin-top: 1.25rem; }
 .lernziel-link:hover .lernziel-ziel { color: var(--blue); }
 .section > h2[id] { scroll-margin-top: 1rem; }
 
+/* letzter Eintrag der Lernziele: Link zu Übungsaufgaben und Quiz */
+.lernziele-list li.lernziel-uebungen {
+  background: rgba(167,139,250,0.07);
+  border-color: rgba(167,139,250,0.25);
+}
+.lernziele-list li.lernziel-uebungen::before { color: var(--rn); }
+.lernziel-uebungen .lernziel-link { color: var(--rn); font-weight: 600; }
+.lernziel-uebungen .lernziel-link:hover,
+.lernziel-uebungen .lernziel-link:focus-visible { background: rgba(167,139,250,0.14); color: var(--rn); }
+.lernziel-uebungen .lernziel-ziel { font-weight: 400; }
+.lernziel-uebungen .lernziel-link:hover .lernziel-ziel { color: var(--rn); }
+#uebungen { scroll-margin-top: 1rem; }
+
 /* Link zurück zur Landing Page (ganz unten in der Seitenleiste) */
 .sidebar-footer {
   border-top: 1px solid var(--border);

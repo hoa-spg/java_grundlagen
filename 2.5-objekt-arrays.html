@@ -105,6 +105,7 @@
           <li><a class="lernziel-link" href="#abschnitt-3">Suchen nach einem Attribut (Name) mit Code-Wiederverwendung umsetzen<span class="lernziel-ziel">Abschnitt 3</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-2">über alle Objekte summieren, zählen und Durchschnitte bilden<span class="lernziel-ziel">Abschnitt 2</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-3">Objekte nach einem String-Attribut (<code>compareTo</code>) bzw. einer Zahl sortieren<span class="lernziel-ziel">Abschnitt 3</span></a></li>
+          <li class="lernziel-uebungen"><a class="lernziel-link" href="#uebungen">&Uuml;bungsaufgaben und Quiz<span class="lernziel-ziel">1 Aufgabe &middot; 4 Fragen</span></a></li>
         </ul>
       </section>
 
@@ -802,7 +803,7 @@ public class Firma {
 </details>
       </section>
 
-      <section class="section section-aufgaben">
+      <section class="section section-aufgaben" id="uebungen">
 <details class="fold-box">
 <summary><h2>Aufgaben</h2><span class="quiz-box-hint">1 Aufgabe &middot; zum Aufklappen klicken</span></summary>
 <div class="fold-body">
@@ -910,6 +911,12 @@ public class Firma {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       localStorage.setItem('kurs-theme', next);
       applyTheme(next);
+    });
+    // Gibt es nur ein Quiz (keine Aufgaben), klappt der Link in den Lernzielen es gleich auf
+    const uebLink = document.querySelector('.lernziel-link[href="#uebungen"]');
+    if (uebLink) uebLink.addEventListener('click', () => {
+      const box = document.querySelector('#uebungen > .quiz-box');
+      if (box) box.open = true;
     });
     hljs.highlightAll();
   </script>

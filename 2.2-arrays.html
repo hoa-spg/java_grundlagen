@@ -105,6 +105,7 @@
           <li><a class="lernziel-link" href="#abschnitt-2">gültige Indizes prüfen und eine <code>ArrayIndexOutOfBoundsException</code> vermeiden<span class="lernziel-ziel">Abschnitt 2</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-2">alle Elemente mit einer Schleife und <code>length</code> durchlaufen<span class="lernziel-ziel">Abschnitt 2</span></a></li>
           <li><a class="lernziel-link" href="#abschnitt-3">Minimum, Maximum und Durchschnitt eines Arrays berechnen<span class="lernziel-ziel">Abschnitt 3</span></a></li>
+          <li class="lernziel-uebungen"><a class="lernziel-link" href="#uebungen">&Uuml;bungsaufgaben und Quiz<span class="lernziel-ziel">2 Aufgaben &middot; 4 Fragen</span></a></li>
         </ul>
       </section>
 
@@ -462,7 +463,7 @@ public class Zeiterfassung {
 </details>
       </section>
 
-      <section class="section section-aufgaben">
+      <section class="section section-aufgaben" id="uebungen">
 <details class="fold-box">
 <summary><h2>Aufgaben</h2><span class="quiz-box-hint">2 Aufgaben &middot; zum Aufklappen klicken</span></summary>
 <div class="fold-body">
@@ -579,6 +580,12 @@ public class Zeiterfassung {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       localStorage.setItem('kurs-theme', next);
       applyTheme(next);
+    });
+    // Gibt es nur ein Quiz (keine Aufgaben), klappt der Link in den Lernzielen es gleich auf
+    const uebLink = document.querySelector('.lernziel-link[href="#uebungen"]');
+    if (uebLink) uebLink.addEventListener('click', () => {
+      const box = document.querySelector('#uebungen > .quiz-box');
+      if (box) box.open = true;
     });
     hljs.highlightAll();
   </script>
