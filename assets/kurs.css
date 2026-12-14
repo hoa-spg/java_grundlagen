@@ -797,6 +797,11 @@ tbody tr:hover td { background: rgba(255,255,255,0.02); }
   margin-bottom: 0.5rem;
 }
 
+/* Schwierigkeit: 1 bis 3 Sterne */
+.aufgabe-sterne { color: var(--yellow); letter-spacing: 0.08em; white-space: nowrap; }
+.aufgabe-header .aufgabe-sterne { margin-left: auto; font-size: 0.95rem; }
+.aufgaben-legende { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.9rem; }
+
 /* Bonus task */
 .aufgabe-bonus {
   background: linear-gradient(135deg, rgba(210,153,34,0.07), rgba(210,153,34,0.02));
