@@ -570,24 +570,432 @@ Sepp Gruber     ######
 
       <section class="section section-aufgaben">
 <details class="fold-box">
-<summary><h2>Aufgaben</h2><span class="quiz-box-hint">2 Aufgaben &middot; zum Aufklappen klicken</span></summary>
+<summary><h2>Aufgaben</h2><span class="quiz-box-hint">8 Aufgaben &middot; zum Aufklappen klicken</span></summary>
 <div class="fold-body">
         <div class="aufgaben-list">
           <div class="aufgabe">
   <div class="aufgabe-header">
     <span class="aufgabe-num">Aufgabe 1</span>
-    <span class="aufgabe-title">Rechteck und Christbaum</span>
+    <span class="aufgabe-title">Zahlen mit Beistrich ausgeben</span>
   </div>
-  <p>Mit Schleifen werden Muster auf die Konsole gezeichnet: zuerst ein Rechteck mit Offset, Rand- und Füllzeichen (aufgebaut aus Methoden für einzelne Linien), dann ein Christbaum mit Kugeln und Kerzen, die zufällig verteilt sind (Zufallszahlen: Lektion 1.8).</p>
-            <p class="mb-0"><a href="uebungen/lektion-1.10-uebung-1-rechteck-christbaum.pdf" target="_blank">&#128196; Übung 1.10-1 (PDF)</a></p>
+  <p>Schreibe eine Klasse <code>Zahlenreihe</code>, die die Zahlen von 1 bis <code>ende</code> in einer Zeile ausgibt, getrennt durch Beistriche. Nach der letzten Zahl darf <strong>kein</strong> Beistrich stehen. Ist <code>ende</code> kleiner als 1, kommt eine Fehlermeldung.</p>
+            <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Ausgabe (ende = 10)</span>
+    <span class="code-lang">Text</span>
+  </div>
+  <pre><code class="language-plaintext">1, 2, 3, 4, 5, 6, 7, 8, 9, 10</code></pre>
+</div>
+            <p>Löse die Aufgabe dreimal, mit jeder Schleifenart einmal: <code>ausgebenWhile(int ende)</code>, <code>ausgebenDoWhile(int ende)</code> und <code>ausgebenFor(int ende)</code>.</p>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – Zahlenreihe.java</span> <span class="code-collapse-hint">Code anzeigen (49 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – Zahlenreihe.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">public class Zahlenreihe {
+
+    // gibt die Zahlen von 1 bis ende aus, mit Beistrich getrennt
+    public void ausgebenWhile(int ende) {
+        if (ende &gt;= 1) {
+            int i = 1;
+            while (i &lt;= ende) {
+                System.out.print(i);
+                if (i &lt; ende) { // nach der letzten Zahl kein Beistrich
+                    System.out.print(", ");
+                }
+                i++;
+            }
+            System.out.println();
+        } else {
+            System.out.println("Fehler: ungueltiges Ende: " + ende);
+        }
+    }
+
+    public void ausgebenDoWhile(int ende) {
+        if (ende &gt;= 1) {
+            int i = 1;
+            do {
+                System.out.print(i);
+                if (i &lt; ende) {
+                    System.out.print(", ");
+                }
+                i++;
+            } while (i &lt;= ende);
+            System.out.println();
+        } else {
+            System.out.println("Fehler: ungueltiges Ende: " + ende);
+        }
+    }
+
+    public void ausgebenFor(int ende) {
+        if (ende &gt;= 1) {
+            for (int i = 1; i &lt;= ende; i++) {
+                System.out.print(i);
+                if (i &lt; ende) {
+                    System.out.print(", ");
+                }
+            }
+            System.out.println();
+        } else {
+            System.out.println("Fehler: ungueltiges Ende: " + ende);
+        }
+    }
+}</code></pre>
+</div>
+</details>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – TestZahlenreihe.java</span> <span class="code-collapse-hint">Code anzeigen (8 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – TestZahlenreihe.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">void main() {
+    Zahlenreihe z = new Zahlenreihe();
+    z.ausgebenWhile(10);
+    z.ausgebenDoWhile(10);
+    z.ausgebenFor(10);
+    z.ausgebenFor(1);   // nur eine Zahl, kein Beistrich
+    z.ausgebenFor(0);   // Fehlermeldung
+}</code></pre>
+</div>
+</details>
 </div>
           <div class="aufgabe">
   <div class="aufgabe-header">
     <span class="aufgabe-num">Aufgabe 2</span>
+    <span class="aufgabe-title">Multiplikationstabelle</span>
+  </div>
+  <p>Schreibe eine Klasse <code>Multiplikationstabelle</code>. Der Methode wird eine Zahl übergeben, sie gibt diese Zahl mit allen Faktoren von 1 bis 10 multipliziert aus. Löse auch diese Aufgabe mit allen drei Schleifenarten: <code>ausgebenWhile(int zahl)</code>, <code>ausgebenDoWhile(int zahl)</code> und <code>ausgebenFor(int zahl)</code>.</p>
+            <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Ausgabe (zahl = 7)</span>
+    <span class="code-lang">Text</span>
+  </div>
+  <pre><code class="language-plaintext">7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+7 x 10 = 70</code></pre>
+</div>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – Multiplikationstabelle.java</span> <span class="code-collapse-hint">Code anzeigen (24 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – Multiplikationstabelle.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">public class Multiplikationstabelle {
+
+    public void ausgebenWhile(int zahl) {
+        int faktor = 1;
+        while (faktor &lt;= 10) {
+            System.out.println(zahl + " x " + faktor + " = " + zahl * faktor);
+            faktor++;
+        }
+    }
+
+    public void ausgebenDoWhile(int zahl) {
+        int faktor = 1;
+        do {
+            System.out.println(zahl + " x " + faktor + " = " + zahl * faktor);
+            faktor++;
+        } while (faktor &lt;= 10);
+    }
+
+    public void ausgebenFor(int zahl) {
+        for (int faktor = 1; faktor &lt;= 10; faktor++) {
+            System.out.println(zahl + " x " + faktor + " = " + zahl * faktor);
+        }
+    }
+}</code></pre>
+</div>
+</details>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – TestMultiplikationstabelle.java</span> <span class="code-collapse-hint">Code anzeigen (6 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – TestMultiplikationstabelle.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">void main() {
+    Multiplikationstabelle m = new Multiplikationstabelle();
+    m.ausgebenWhile(7);
+    m.ausgebenDoWhile(7);
+    m.ausgebenFor(7);
+}</code></pre>
+</div>
+</details>
+</div>
+          <div class="aufgabe">
+  <div class="aufgabe-header">
+    <span class="aufgabe-num">Aufgabe 3</span>
+    <span class="aufgabe-title">Rechteck</span>
+  </div>
+  <p>Schreibe eine Klasse <code>Rechteck</code> mit den Attributen <code>laenge</code> und <code>hoehe</code> (jeweils 1 bis 99). <code>printGefuellt()</code> gibt ein gefülltes Rechteck aus, <code>printRand()</code> nur den Rand. Verwende zwei verschachtelte Schleifen für Zeilen und Spalten.</p>
+            <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">printGefuellt (laenge = 12, hoehe = 4)</span>
+    <span class="code-lang">Text</span>
+  </div>
+  <pre><code class="language-plaintext">############
+############
+############
+############</code></pre>
+</div>
+            <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">printRand (laenge = 12, hoehe = 4)</span>
+    <span class="code-lang">Text</span>
+  </div>
+  <pre><code class="language-plaintext">############
+#          #
+#          #
+############</code></pre>
+</div>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – Rechteck.java</span> <span class="code-collapse-hint">Code anzeigen (58 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – Rechteck.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">public class Rechteck {
+
+    private int laenge;
+    private int hoehe;
+
+    public Rechteck(int laenge, int hoehe) {
+        setLaenge(laenge);
+        setHoehe(hoehe);
+    }
+
+    public int getLaenge() {
+        return laenge;
+    }
+
+    public void setLaenge(int laenge) {
+        if (laenge &gt; 0 &amp;&amp; laenge &lt; 100) {
+            this.laenge = laenge;
+        } else {
+            System.out.println("Fehler: ungueltige Laenge: " + laenge);
+        }
+    }
+
+    public int getHoehe() {
+        return hoehe;
+    }
+
+    public void setHoehe(int hoehe) {
+        if (hoehe &gt; 0 &amp;&amp; hoehe &lt; 100) {
+            this.hoehe = hoehe;
+        } else {
+            System.out.println("Fehler: ungueltige Hoehe: " + hoehe);
+        }
+    }
+
+    public void printGefuellt() {
+        for (int zeile = 0; zeile &lt; hoehe; zeile++) {
+            for (int spalte = 0; spalte &lt; laenge; spalte++) {
+                System.out.print("#");
+            }
+            System.out.println();
+        }
+    }
+
+    public void printRand() {
+        for (int zeile = 0; zeile &lt; hoehe; zeile++) {
+            for (int spalte = 0; spalte &lt; laenge; spalte++) {
+                if (zeile == 0 || zeile == hoehe-1
+                    || spalte == 0 || spalte == laenge-1)
+                {
+                    System.out.print("#");
+                } else {
+                    System.out.print(" ");
+                }
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+</div>
+</details>
+</div>
+          <div class="aufgabe">
+  <div class="aufgabe-header">
+    <span class="aufgabe-num">Aufgabe 4</span>
+    <span class="aufgabe-title">Quadrat mit Diagonalen</span>
+  </div>
+  <p>Erweitere die Klasse <code>Quadrat</code> aus Abschnitt 3 um zwei Methoden:</p>
+            <ul>
+              <li><code>printBeideDiagonalen()</code> zeichnet den Rand mit <code>#</code> und beide Diagonalen mit <code>*</code>.</li>
+              <li><code>printHalbGefuellt()</code> zeichnet die Diagonale mit <code>#</code>, alles links darunter mit <code>*</code> und alles rechts darüber mit <code>.</code></li>
+            </ul>
+            <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">printBeideDiagonalen (laenge = 9)</span>
+    <span class="code-lang">Text</span>
+  </div>
+  <pre><code class="language-plaintext">#########
+#*     *#
+# *   * #
+#  * *  #
+#   *   #
+#  * *  #
+# *   * #
+#*     *#
+#########</code></pre>
+</div>
+            <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">printHalbGefuellt (laenge = 9)</span>
+    <span class="code-lang">Text</span>
+  </div>
+  <pre><code class="language-plaintext">#........
+*#.......
+**#......
+***#.....
+****#....
+*****#...
+******#..
+*******#.
+********#</code></pre>
+</div>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – Quadrat.java (neue Methoden)</span> <span class="code-collapse-hint">Code anzeigen (31 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – Quadrat.java (neue Methoden)</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">public void printBeideDiagonalen() {
+    for (int zeile = 0; zeile &lt; laenge; zeile++) {
+        for (int spalte = 0; spalte &lt; laenge; spalte++) {
+            if (zeile == 0 || zeile == laenge-1
+                || spalte == 0 || spalte == laenge-1)
+            {
+                System.out.print("#");
+            } else if (spalte == zeile || spalte == laenge-1-zeile) {
+                System.out.print("*");
+            } else {
+                System.out.print(" ");
+            }
+        }
+        System.out.println();
+    }
+}
+
+public void printHalbGefuellt() {
+    for (int zeile = 0; zeile &lt; laenge; zeile++) {
+        for (int spalte = 0; spalte &lt; laenge; spalte++) {
+            if (spalte == zeile) {
+                System.out.print("#");  // auf der Diagonale
+            } else if (spalte &lt; zeile) {
+                System.out.print("*");  // links unter der Diagonale
+            } else {
+                System.out.print(".");  // rechts ueber der Diagonale
+            }
+        }
+        System.out.println();
+    }
+}</code></pre>
+</div>
+</details>
+</div>
+          <div class="aufgabe">
+  <div class="aufgabe-header">
+    <span class="aufgabe-num">Aufgabe 5</span>
+    <span class="aufgabe-title">Pyramide</span>
+  </div>
+  <p>Schreibe eine Klasse <code>Pyramide</code> mit dem Attribut <code>hoehe</code> (1 bis 49). Die Methode <code>printPyramide()</code> gibt eine Pyramide aus Sternen aus. Überlege zuerst, wie viele Leerzeichen und wie viele Sterne in Zeile 0, 1, 2, &hellip; stehen.</p>
+            <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">printPyramide (hoehe = 5)</span>
+    <span class="code-lang">Text</span>
+  </div>
+  <pre><code class="language-plaintext">    *
+   ***
+  *****
+ *******
+*********</code></pre>
+</div>
+            <p>Lagere die Teilaufgabe &bdquo;ein Zeichen mehrmals ausgeben&ldquo; in eine eigene Methode aus (Abschnitt 4).</p>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – Pyramide.java</span> <span class="code-collapse-hint">Code anzeigen (36 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – Pyramide.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">public class Pyramide {
+
+    private int hoehe;
+
+    public Pyramide(int hoehe) {
+        setHoehe(hoehe);
+    }
+
+    public int getHoehe() {
+        return hoehe;
+    }
+
+    public void setHoehe(int hoehe) {
+        if (hoehe &gt; 0 &amp;&amp; hoehe &lt; 50) {
+            this.hoehe = hoehe;
+        } else {
+            System.out.println("Fehler: ungueltige Hoehe: " + hoehe);
+        }
+    }
+
+    // Teilaufgabe: ein Zeichen mehrmals hintereinander ausgeben
+    private void printZeichen(int anzahl, char zeichen) {
+        for (int i = 0; i &lt; anzahl; i++) {
+            System.out.print(zeichen);
+        }
+    }
+
+    // Zeile 0 ist die Spitze
+    public void printPyramide() {
+        for (int zeile = 0; zeile &lt; hoehe; zeile++) {
+            printZeichen(hoehe - 1 - zeile, ' ');
+            printZeichen(2 * zeile + 1, '*');
+            System.out.println();
+        }
+    }
+}</code></pre>
+</div>
+</details>
+</div>
+          <div class="aufgabe">
+  <div class="aufgabe-header">
+    <span class="aufgabe-num">Aufgabe 6</span>
+    <span class="aufgabe-title">Rechteck und Christbaum</span>
+  </div>
+  <p>Mit Schleifen werden Muster auf die Konsole gezeichnet: zuerst ein Rechteck mit Offset, Rand- und Füllzeichen (aufgebaut aus Methoden für einzelne Linien), dann ein Christbaum mit Kugeln und Kerzen, die zufällig verteilt sind (Zufallszahlen: Lektion 1.8).</p>
+            <p class="mb-0"><a href="uebungen/lektion-1.10-uebung-6-rechteck-christbaum.pdf" target="_blank">&#128196; Übung 1.10-6 (PDF)</a></p>
+</div>
+          <div class="aufgabe">
+  <div class="aufgabe-header">
+    <span class="aufgabe-num">Aufgabe 7</span>
     <span class="aufgabe-title">Advent of Code 2019, Tag 4</span>
   </div>
   <p>Wie viele sechsstellige Passwörter in einem Zahlenbereich erfüllen bestimmte Regeln (zwei gleiche Nachbarziffern, Ziffern nie fallend)? Eine Schleife über alle Zahlen, die Ziffern werden als String mit <code>charAt</code> untersucht.</p>
-            <p class="mb-0"><a href="uebungen/lektion-1.10-uebung-2-advent-of-code.pdf" target="_blank">&#128196; Übung 1.10-2 (PDF)</a></p>
+            <p class="mb-0"><a href="uebungen/lektion-1.10-uebung-7-advent-of-code.pdf" target="_blank">&#128196; Übung 1.10-7 (PDF)</a></p>
+</div>
+          <div class="aufgabe">
+  <div class="aufgabe-header">
+    <span class="aufgabe-num">Aufgabe 8</span>
+    <span class="aufgabe-title">Würfeln</span>
+  </div>
+  <p>Wahrscheinlichkeiten beim Würfeln mit drei Würfeln werden durch Simulation ermittelt (Zufallszahlen: Lektion 1.8): 3er-Pasch, 3er-Pasch mit Sechsen und die durchschnittliche Anzahl an Würfen bis dahin.</p>
+            <p class="mb-0"><a href="uebungen/lektion-1.10-uebung-8-wuerfeln.pdf" target="_blank">&#128196; Übung 1.10-8 (PDF)</a></p>
 </div>
         </div>
 </div>
