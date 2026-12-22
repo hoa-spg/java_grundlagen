@@ -374,10 +374,15 @@
     }
 
     public void zeichneLinie(int offset, int laenge) {
-        zeichneLinie(offset, laenge, '*', '#');
+        zeichneLinie(offset, laenge, "*", "#");
     }
 
-    public void zeichneLinie(int offset, int laenge, char zeichen, char rand) {
+    // true, wenn der String aus genau einem Zeichen besteht (auch Emoji)
+    public boolean istEinZeichen(String str) {
+        return str != null &amp;&amp; str.codePointCount(0, str.length()) == 1;
+    }
+
+    public void zeichneLinie(int offset, int laenge, String zeichen, String rand) {
         if (offset &gt;= 0) {
             int zaehler = 0;
             while (zaehler &lt; offset) {
@@ -387,7 +392,7 @@
         } else {
             System.out.println("Ungueltiger Offset: " + offset);
         }
-        if (laenge &gt;= 0) {
+        if (laenge &gt;= 0 &amp;&amp; istEinZeichen(zeichen) &amp;&amp; istEinZeichen(rand)) {
             int zaehler = 0;
             while (zaehler &lt; laenge) {
                 if (zaehler == 0 || zaehler == laenge-1) {
@@ -399,13 +404,14 @@
             }
             System.out.println(); // Zeilenumbruch
         } else {
-            System.out.println("Fehler: laenge ungueltig: " + laenge);
+            System.out.println("Fehler: laenge oder Zeichen ungueltig: "
+                    + laenge + ", " + zeichen + ", " + rand);
         }
     }
 
     // offset = horizontale Einrueckung
-    public void zeichneRechteck(int offset, int laenge, int hoehe, char zeichen, char rand) {
-        if (laenge &gt;= 0 &amp;&amp; hoehe &gt;= 0) {
+    public void zeichneRechteck(int offset, int laenge, int hoehe, String zeichen, String rand) {
+        if (laenge &gt;= 0 &amp;&amp; hoehe &gt;= 0 &amp;&amp; istEinZeichen(zeichen) &amp;&amp; istEinZeichen(rand)) {
             int zeile = 0;
             while (zeile &lt; hoehe) {
                 if (zeile == 0 || zeile == hoehe-1) {
@@ -416,10 +422,26 @@
                 zeile++;
             }
         } else {
-            System.out.println("Fehler, ungueltige laenge oder hoehe: " + laenge + ", " + hoehe);
+            System.out.println("Fehler, ungueltige laenge, hoehe oder Zeichen: "
+                    + laenge + ", " + hoehe + ", " + zeichen + ", " + rand);
         }
     }
 }</code></pre>
+</div>
+        <div class="callout callout-info">
+  <div class="callout-icon">&#8505;</div>
+  <div class="callout-body">
+    <div class="callout-title">String statt char: auch Emojis sind möglich</div>
+    <p>Ein <code>char</code> ist zu klein für Emojis: <code>'&#127876;'</code> lässt sich nicht übersetzen. Als
+          <code>String</code> geht es: <code>zeichneRechteck(0, 6, 4, "&#127873;", "&#127876;")</code>. Dafür muss die
+          Methode prüfen, ob wirklich nur <em>ein</em> Zeichen übergeben wurde.</p>
+          <p class="mb-0"><code>length()</code> hilft dabei nicht: Es zählt <code>char</code>-Werte, und ein Emoji belegt zwei
+          davon (<code>"&#127876;".length()</code> &rarr; 2). <code>str.codePointCount(0, str.length())</code> zählt
+          dagegen die Unicode-Zeichen vom Anfang bis zum Ende des Strings und liefert für <code>"#"</code> und
+          <code>"&#127876;"</code> jeweils 1. Manche Emojis (z.&nbsp;B. Flaggen) sind aus mehreren Unicode-Zeichen
+          zusammengesetzt und werden daher abgelehnt. Auch bei der Kerze &#128367; hängen Emoji-Tastaturen oft ein
+          unsichtbares zweites Zeichen an; kopiere sie in diesem Fall aus der Lösung zu Aufgabe 8.</p>
+  </div>
 </div>
         <div class="callout callout-tip">
   <div class="callout-icon">&#128161;</div>
@@ -439,7 +461,7 @@
         </p>
         <p>
           Das Beispiel zeigt auch sinnvolles <strong>Überladen</strong>: <code>zeichneLinie(int offset, int laenge,
-          char zeichen, char rand)</code> ist frei konfigurierbar, <code>zeichneLinie(int offset, int laenge)</code>
+          String zeichen, String rand)</code> ist frei konfigurierbar, <code>zeichneLinie(int offset, int laenge)</code>
           ruft sie nur mit Standardwerten auf. Die Weiterführung dieser Idee ergibt Quadrate &ndash; ein Quadrat ist
           nur ein Spezialfall eines Rechtecks mit <code>laenge == hoehe</code>:
         </p>
@@ -449,10 +471,10 @@
     <span class="code-lang">Java</span>
   </div>
   <pre><code class="language-java">public void zeichneQuadrat(int offset, int laenge) {
-   zeichneQuadrat(offset, laenge, '.', '#');
+   zeichneQuadrat(offset, laenge, ".", "#");
 }
 
-public void zeichneQuadrat(int offset, int laenge, char zeichen, char rand) {
+public void zeichneQuadrat(int offset, int laenge, String zeichen, String rand) {
     zeichneRechteck(offset, laenge, laenge, zeichen, rand);
 }</code></pre>
 </div>
@@ -1177,9 +1199,9 @@ Würfe bis dahin:       216.82727</code></pre>
   </div>
   <p>Mit Schleifen werden Muster auf die Konsole gezeichnet: zuerst ein Rechteck mit Offset, Rand- und Füllzeichen (aufgebaut aus Methoden für einzelne Linien), dann ein Christbaum mit Kugeln und Kerzen, die zufällig verteilt sind (Zufallszahlen: Lektion 1.8).</p>
             <p><a href="uebungen/lektion-1.10-uebung-8-rechteck-christbaum.pdf" target="_blank">&#128196; Übung 1.10-8 (PDF)</a></p>
-            <p>Die Lösung zum Rechteck ist die Methode <code>zeichneRechteck</code> aus Abschnitt 4. Beim Christbaum liefert die Klasse <code>ZeichenTools</code> einzelne Linien als String, <code>Christbaum</code> setzt sie zusammen:</p>
+            <p>Die Lösung zum Rechteck ist die Methode <code>zeichneRechteck</code> aus Abschnitt 4. Beim Christbaum liefert die Klasse <code>ZeichenTools</code> einzelne Linien als String, <code>Christbaum</code> setzt sie zusammen. Die Symbole sind Strings aus genau einem Zeichen, geprüft mit <code>codePointCount</code> (Abschnitt 4). Emojis sind in der Konsole doppelt so breit wie normale Zeichen; diese bekommen deshalb ein Leerzeichen dazu. Höhe, Anzahl der Äste und Einrückung hängen voneinander ab, daher prüft jeder der drei Setter seinen Wert gegen die beiden anderen:</p>
             <details class="code-collapse">
-  <summary><span class="code-filename">Lösung – ZeichenTools.java</span> <span class="code-collapse-hint">Code anzeigen (40 Zeilen)</span></summary>
+  <summary><span class="code-filename">Lösung – ZeichenTools.java</span> <span class="code-collapse-hint">Code anzeigen (66 Zeilen)</span></summary>
 <div class="code-block">
   <div class="code-header">
     <span class="code-filename">Lösung – ZeichenTools.java</span>
@@ -1189,72 +1211,234 @@ Würfe bis dahin:       216.82727</code></pre>
 
 public class ZeichenTools {
 
-    private Random rnd;
+    private Random random;
 
     public ZeichenTools() {
-        rnd = new Random();
+        random = new Random();
     }
 
-    // Linie aus lauter gleichen Zeichen; vor jedem Zeichen steht ein
-    // Leerzeichen, damit die Zeichnung nicht zu schmal wirkt
-    public String erzeugeLinie(int laenge, char zeichen) {
-        String linie = "";
-        for (int i = 0; i &lt; laenge; i++) {
-            linie += " " + zeichen;
+    /**
+     * Prüft, ob der String aus genau einem Zeichen besteht. length() ist dafür
+     * ungeeignet: Es zählt char-Werte, und ein Emoji wie 🌲 belegt zwei davon.
+     */
+    public boolean istEinZeichen(String str) {
+        return str != null &amp;&amp; str.codePointCount(0, str.length()) == 1;
+    }
+
+    /**
+     * Emojis sind in der Konsole doppelt so breit wie normale Zeichen. Diese
+     * bekommen daher ein Leerzeichen dazu, damit alles gleich breit ist.
+     */
+    private String erzeugeZelle(String zeichen) {
+        if (zeichen.length() == 1) {
+            return zeichen + " ";
+        } else {
+            return zeichen;
         }
-        return linie;
     }
 
-    // Linie mit Kugeln und Kerzen, Wahrscheinlichkeiten in Prozent;
-    // das erste und das letzte Zeichen bleiben immer ein Zweig
-    public String erzeugeAst(int laenge, char zweig, int prozentKugel,
-                             int prozentKerze) {
-        String linie = "";
+    /** Linie aus lauter gleichen Zeichen. */
+    public String erzeugeLinie(int laenge, String zeichen) {
+        String str = "";
         for (int i = 0; i &lt; laenge; i++) {
-            int zufall = rnd.nextInt(100);   // 0 bis 99
-            if (i == 0 || i == laenge - 1) {
-                linie += " " + zweig;
-            } else if (zufall &lt; prozentKugel) {
-                linie += " o";
-            } else if (zufall &lt; prozentKugel + prozentKerze) {
-                linie += " i";
+            str += erzeugeZelle(zeichen);
+        }
+        return str;
+    }
+
+    /**
+     * Linie aus Zweigen, in der zufällig Kugeln und Kerzen hängen.
+     * Die Wahrscheinlichkeiten werden in Prozent angegeben.
+     *
+     * Idee: Eine Zufallszahl von 0 bis 99 fällt in einen von drei Bereichen.
+     * Bei 20 % Kugeln und 10 % Kerzen: 0-19 Kugel, 20-29 Kerze, 30-99 Zweig.
+     * Die Größe des Bereichs entspricht genau der Wahrscheinlichkeit. Pro
+     * Symbol wird nur einmal gewürfelt.
+     */
+    public String erzeugeChristbaumLinie(
+            int laenge, String zweig, String kugel, int kugelProzent,
+            String kerze, int kerzenProzent) {
+        String str = "";
+        for (int i = 0; i &lt; laenge; i++) {
+            int zufall = random.nextInt(100); // 0 bis 99
+            if (zufall &lt; kugelProzent) {
+                str += erzeugeZelle(kugel);
+            } else if (zufall &lt; kugelProzent + kerzenProzent) {
+                str += erzeugeZelle(kerze);
             } else {
-                linie += " " + zweig;
+                str += erzeugeZelle(zweig);
             }
         }
-        return linie;
+        return str;
     }
+
 }</code></pre>
 </div>
 </details>
             <details class="code-collapse">
-  <summary><span class="code-filename">Lösung – Christbaum.java</span> <span class="code-collapse-hint">Code anzeigen (95 Zeilen)</span></summary>
+  <summary><span class="code-filename">Lösung – Christbaum.java</span> <span class="code-collapse-hint">Code anzeigen (246 Zeilen)</span></summary>
 <div class="code-block">
   <div class="code-header">
     <span class="code-filename">Lösung – Christbaum.java</span>
     <span class="code-lang">Java</span>
   </div>
-  <pre><code class="language-java">public class Christbaum {
+  <pre><code class="language-java">/**
+ * Zeichnet einen Christbaum auf die Konsole.
+ *
+ * Die wichtigsten Ideen:
+ * 1. Zerlegen: Der Baum besteht aus Zeilen, jede Zeile aus Abstand und
+ *    Symbolen. ZeichenTools erzeugt einzelne Linien, diese Klasse
+ *    berechnet nur noch, wie lang sie sein müssen.
+ * 2. Radius statt Breite: Der Radius ist die Anzahl der Symbole links (und
+ *    rechts) der Mitte. Breite = 1 + 2 * Radius ist immer ungerade, daher
+ *    hat jede Zeile genau ein mittleres Symbol.
+ * 3. Zentrieren: Die Mitte liegt in jeder Zeile in derselben Spalte. Je
+ *    kleiner der Radius, desto größer der Abstand von links.
+ * 4. Äste: Der Radius wächst pro Zeile um 1. Beginnt ein neuer Ast, wird
+ *    er stattdessen um die Einrückung kleiner.
+ */
+public class Christbaum {
 
     private int hoehe;          // Zeilen ohne Stamm
     private int anzahlAeste;
-    private int prozentKugel;
-    private int prozentKerze;
+    private int einrueckung;    // je Seite, bei jedem neuen Ast
+
+    private String zweig;
+    private String kugel;
+    private String kerze;
+    private String stamm;
+
+    private int kugelProzent;
+    private int kerzenProzent;
+
     private ZeichenTools tools;
 
     public Christbaum() {
-        this.hoehe = 15;
-        this.anzahlAeste = 2;
-        setWahrscheinlichkeiten(10, 10);
-        tools = new ZeichenTools();
+        this.hoehe = 28;
+        this.anzahlAeste = 4;
+        this.einrueckung = 2;
+        this.tools = new ZeichenTools();
+        setStandardSchmuck();
     }
 
-    public Christbaum(int hoehe, int anzahlAeste) {
-        this.hoehe = 15;        // Standardwerte, falls die
-        this.anzahlAeste = 2;   // Parameter ungueltig sind
-        setGroesse(hoehe, anzahlAeste);
-        setWahrscheinlichkeiten(10, 10);
-        tools = new ZeichenTools();
+    public Christbaum(int hoehe, int anzahlAeste, int einrueckung) {
+        // Gültiger Baum als Ausgangspunkt: Mit nur einem Ast und kleinster
+        // Einrückung kann danach jeder Setter seinen Wert prüfen. Ungültige
+        // Parameter werden gemeldet, der Ausgangswert bleibt dann erhalten.
+        this.hoehe = 28;
+        this.anzahlAeste = 1;
+        this.einrueckung = 1;
+        setHoehe(hoehe);
+        setAnzahlAeste(anzahlAeste);
+        setEinrueckung(einrueckung);
+        this.tools = new ZeichenTools();
+        setStandardSchmuck();
+    }
+
+    // Achtung bei der Kerze: Emoji-Tastaturen hängen oft ein unsichtbares
+    // zweites Zeichen (U+FE0F) an, dann lehnt setKerze sie ab.
+    private void setStandardSchmuck() {
+        setZweig("🌲");
+        setKugel("🔴");
+        setKerze("🕯");
+        setStamm("🟫");
+        setKugelProzent(20);
+        setKerzenProzent(10);
+    }
+
+    /**
+     * Ein Ast muss mehr Zeilen haben, als der nächste eingerückt wird. Sonst
+     * würde der Baum nach unten schmäler statt breiter. Alle drei Setter
+     * (Höhe, Anzahl der Äste, Einrückung) prüfen daher diese Bedingung.
+     */
+    private boolean istFormGueltig(int hoehe, int anzahlAeste,
+                                   int einrueckung) {
+        return hoehe &gt; 0 &amp;&amp; anzahlAeste &gt; 0 &amp;&amp; einrueckung &gt; 0
+                &amp;&amp; hoehe / anzahlAeste &gt; einrueckung;
+    }
+
+    public void setHoehe(int hoehe) {
+        if (istFormGueltig(hoehe, this.anzahlAeste, this.einrueckung)) {
+            this.hoehe = hoehe;
+        } else {
+            System.out.println("FEHLER: ungültige Höhe " + hoehe + " bei "
+                    + this.anzahlAeste + " Ästen mit Einrückung "
+                    + this.einrueckung);
+        }
+    }
+
+    public void setAnzahlAeste(int anzahlAeste) {
+        if (istFormGueltig(this.hoehe, anzahlAeste, this.einrueckung)) {
+            this.anzahlAeste = anzahlAeste;
+        } else {
+            System.out.println("FEHLER: ungültige Anzahl an Ästen "
+                    + anzahlAeste + " bei Höhe " + this.hoehe
+                    + " und Einrückung " + this.einrueckung);
+        }
+    }
+
+    public void setEinrueckung(int einrueckung) {
+        if (istFormGueltig(this.hoehe, this.anzahlAeste, einrueckung)) {
+            this.einrueckung = einrueckung;
+        } else {
+            System.out.println("FEHLER: ungültige Einrückung " + einrueckung
+                    + " bei Höhe " + this.hoehe + " und "
+                    + this.anzahlAeste + " Ästen");
+        }
+    }
+
+    public void setZweig(String zweig) {
+        if (tools.istEinZeichen(zweig)) {
+            this.zweig = zweig;
+        } else {
+            System.out.println("FEHLER: Zweig muss genau ein Zeichen sein: "
+                    + zweig);
+        }
+    }
+
+    public void setKugel(String kugel) {
+        if (tools.istEinZeichen(kugel)) {
+            this.kugel = kugel;
+        } else {
+            System.out.println("FEHLER: Kugel muss genau ein Zeichen sein: "
+                    + kugel);
+        }
+    }
+
+    public void setKerze(String kerze) {
+        if (tools.istEinZeichen(kerze)) {
+            this.kerze = kerze;
+        } else {
+            System.out.println("FEHLER: Kerze muss genau ein Zeichen sein: "
+                    + kerze);
+        }
+    }
+
+    public void setStamm(String stamm) {
+        if (tools.istEinZeichen(stamm)) {
+            this.stamm = stamm;
+        } else {
+            System.out.println("FEHLER: Stamm muss genau ein Zeichen sein: "
+                    + stamm);
+        }
+    }
+
+    public void setKugelProzent(int kugelProzent) {
+        if (kugelProzent &gt;= 0 &amp;&amp; kugelProzent + this.kerzenProzent &lt;= 100) {
+            this.kugelProzent = kugelProzent;
+        } else {
+            System.out.println("FEHLER: ungültige Wahrscheinlichkeit für "
+                    + "Kugeln: " + kugelProzent + " %");
+        }
+    }
+
+    public void setKerzenProzent(int kerzenProzent) {
+        if (kerzenProzent &gt;= 0 &amp;&amp; this.kugelProzent + kerzenProzent &lt;= 100) {
+            this.kerzenProzent = kerzenProzent;
+        } else {
+            System.out.println("FEHLER: ungültige Wahrscheinlichkeit für "
+                    + "Kerzen: " + kerzenProzent + " %");
+        }
     }
 
     public int getHoehe() {
@@ -1265,89 +1449,175 @@ public class ZeichenTools {
         return anzahlAeste;
     }
 
-    // Hoehe und Anzahl der Aeste haengen zusammen und werden deshalb
-    // gemeinsam geprueft: Jeder Ast braucht mehr als 6 Zeilen
-    public void setGroesse(int hoehe, int anzahlAeste) {
-        if (anzahlAeste &gt; 0 &amp;&amp; hoehe &gt; 6 * anzahlAeste) {
-            this.hoehe = hoehe;
-            this.anzahlAeste = anzahlAeste;
-        } else {
-            System.out.println("Fehler: " + anzahlAeste
-                    + " Aeste sind bei Hoehe " + hoehe + " nicht moeglich");
-        }
+    public int getEinrueckung() {
+        return einrueckung;
     }
 
-    public void setWahrscheinlichkeiten(int prozentKugel, int prozentKerze) {
-        if (prozentKugel &gt;= 0 &amp;&amp; prozentKerze &gt;= 0
-            &amp;&amp; prozentKugel + prozentKerze &lt;= 100)
-        {
-            this.prozentKugel = prozentKugel;
-            this.prozentKerze = prozentKerze;
-        } else {
-            System.out.println("Fehler: ungueltige Wahrscheinlichkeiten: "
-                    + prozentKugel + ", " + prozentKerze);
-        }
+    public int getKugelProzent() {
+        return kugelProzent;
     }
 
-    // offset = Abstand von links
+    public int getKerzenProzent() {
+        return kerzenProzent;
+    }
+
     public void zeichnen(int offset) {
-        if (offset &gt;= 0) {
-            zeichneAeste(offset);
-            zeichneStamm(offset);
-        } else {
-            System.out.println("Fehler: ungueltiger Offset: " + offset);
-        }
+        zeichneAeste(offset);
+        zeichneStamm(offset);
+        System.out.println();
     }
 
     private void zeichneAeste(int offset) {
-        // Zeilen pro Ast, aufgerundet
-        int astHoehe = (hoehe + anzahlAeste - 1) / anzahlAeste;
-        int breite = 1;
-        int zeileImAst = 0;
-
-        for (int zeile = 0; zeile &lt; hoehe; zeile++) {
-            if (zeileImAst == astHoehe) {   // hier beginnt ein neuer Ast
-                breite -= 6;
-                zeileImAst = 0;
+        // Der Radius wird von Zeile zu Zeile weitergerechnet (Spitze: 0).
+        int radius = 0;
+        for (int i = 0; i &lt; hoehe; i++) {
+            if (i &gt; 0) { // die Spitze hat keine Zeile über sich
+                if (berechneAst(i) != berechneAst(i - 1)) {
+                    radius -= einrueckung; // neuer Ast beginnt
+                } else {
+                    radius++;
+                }
             }
-            int abstand = offset + hoehe - 1 - breite / 2;
-            System.out.print(tools.erzeugeLinie(abstand, ' '));
-            System.out.println(tools.erzeugeAst(breite, '*',
-                    prozentKugel, prozentKerze));
-            breite += 2;
-            zeileImAst++;
+            zeichneAbstand(offset, radius);
+            System.out.println(tools.erzeugeChristbaumLinie(
+                    1 + 2 * radius, zweig,
+                    kugel, kugelProzent, kerze, kerzenProzent));
         }
     }
 
-    // der Stamm ist zwei Zeilen hoch, seine Breite haengt von der Hoehe ab
     private void zeichneStamm(int offset) {
-        int radius = hoehe / 8;
-        int abstand = offset + hoehe - 1 - radius;
+        // zwei Zeilen hoch, etwa ein Viertel so breit wie die unterste Zeile
+        int stammRadius = (1 + 2 * berechneMaxRadius()) / 8;
         for (int i = 0; i &lt; 2; i++) {
-            System.out.print(tools.erzeugeLinie(abstand, ' '));
-            System.out.println(tools.erzeugeLinie(2 * radius + 1, 'I'));
+            zeichneAbstand(offset, stammRadius);
+            System.out.println(tools.erzeugeLinie(1 + 2 * stammRadius, stamm));
         }
     }
+
+    /**
+     * Leerraum links von einer Zeile, damit sie in der Mitte steht:
+     * Die breiteste Zeile beginnt genau beim Offset. Jede andere wird um so
+     * viel weiter nach rechts geschoben, wie ihr Radius kleiner ist.
+     */
+    private void zeichneAbstand(int offset, int radius) {
+        int abstand = offset + berechneMaxRadius() - radius;
+        System.out.print(tools.erzeugeLinie(abstand, " "));
+    }
+
+    /**
+     * Nummer des Astes (ab 0), zu dem eine Zeile gehört. Die Zeilen werden
+     * möglichst gleichmäßig verteilt, z. B. 20 Zeilen auf 3 Äste: 7, 7, 6.
+     *
+     * Idee: zeile / hoehe ist der Anteil des Baumes oberhalb der Zeile (0 bis
+     * knapp 1). Mal anzahlAeste ergibt das 0 bis knapp anzahlAeste, und die
+     * Ganzzahldivision schneidet die Kommastellen ab. Wichtig: zuerst
+     * multiplizieren, denn zeile / hoehe allein wäre als int immer 0.
+     */
+    private int berechneAst(int zeile) {
+        return zeile * anzahlAeste / hoehe;
+    }
+
+    /**
+     * Radius der untersten (breitesten) Zeile: In jeder Zeile, mit der kein
+     * Ast beginnt, wächst er um 1, bei jedem weiteren Ast wird eingerückt.
+     * Beispiel (28 Zeilen, 4 Äste, Einrückung 2): 24 - 3 * 2 = 18.
+     * Den Wert braucht man schon für die erste Zeile (Abstand von links).
+     */
+    private int berechneMaxRadius() {
+        return (hoehe - anzahlAeste) - (anzahlAeste - 1) * einrueckung;
+    }
+
 }</code></pre>
 </div>
 </details>
             <details class="code-collapse">
-  <summary><span class="code-filename">Lösung – TestChristbaum.java</span> <span class="code-collapse-hint">Code anzeigen (11 Zeilen)</span></summary>
+  <summary><span class="code-filename">Lösung – TestChristbaum.java</span> <span class="code-collapse-hint">Code anzeigen (82 Zeilen)</span></summary>
 <div class="code-block">
   <div class="code-header">
     <span class="code-filename">Lösung – TestChristbaum.java</span>
     <span class="code-lang">Java</span>
   </div>
   <pre><code class="language-java">void main() {
-    Christbaum baum = new Christbaum(16, 2);
-    baum.zeichnen(3);
+    testBeispieleVomUebungsblatt();
+    testStandardbaum();
+    testVielSchmuck();
+    testOhneSchmuck();
+    testEigeneSymbole();
+    testUngueltigeForm();
+    testUngueltigeSymbole();
+    testUngueltigeWahrscheinlichkeiten();
+}
 
-    baum.setGroesse(28, 4);
-    baum.setWahrscheinlichkeiten(20, 10);   // mehr Kugeln
+void testBeispieleVomUebungsblatt() {
+    System.out.println("--- Beispiele vom Übungsblatt ---");
+    Christbaum klein = new Christbaum(10, 2, 2);
+    klein.zeichnen(5);
+
+    Christbaum mittel = new Christbaum(20, 3, 4);
+    mittel.zeichnen(5);
+
+    Christbaum gross = new Christbaum(28, 4, 2);
+    gross.zeichnen(5);
+}
+
+void testStandardbaum() {
+    System.out.println("--- Standardbaum ohne Abstand von links ---");
+    Christbaum baum = new Christbaum();
     baum.zeichnen(0);
+}
 
-    baum.setGroesse(10, 5);                 // Fehler, Baum bleibt gleich
-    baum.setWahrscheinlichkeiten(80, 50);   // Fehler
+void testVielSchmuck() {
+    System.out.println("--- 30 % Kugeln, 25 % Kerzen ---");
+    Christbaum baum = new Christbaum(20, 3, 4);
+    baum.setKugelProzent(30);
+    baum.setKerzenProzent(25);
+    baum.zeichnen(5);
+}
+
+void testOhneSchmuck() {
+    System.out.println("--- 0 %: nur Zweige, keine Kugeln und Kerzen ---");
+    Christbaum baum = new Christbaum(10, 2, 2);
+    baum.setKugelProzent(0);
+    baum.setKerzenProzent(0);
+    baum.zeichnen(5);
+}
+
+void testEigeneSymbole() {
+    System.out.println("--- normale Zeichen statt Emojis ---");
+    Christbaum baum = new Christbaum(10, 2, 2);
+    baum.setZweig("*");
+    baum.setKugel("O");
+    baum.setKerze("i");
+    baum.setStamm("I");
+    baum.zeichnen(5);
+}
+
+void testUngueltigeForm() {
+    System.out.println("--- 3 Fehler, danach unveränderte Form 10, 2, 2 ---");
+    Christbaum baum = new Christbaum(10, 2, 2);
+    baum.setHoehe(-1);
+    baum.setAnzahlAeste(5);     // nur 2 Zeilen pro Ast
+    baum.setEinrueckung(5);     // Äste haben nur 5 Zeilen
+    System.out.println(baum.getHoehe() + ", " + baum.getAnzahlAeste()
+            + ", " + baum.getEinrueckung());
+}
+
+void testUngueltigeSymbole() {
+    System.out.println("--- 3 Fehler, danach unveränderte Symbole ---");
+    Christbaum baum = new Christbaum(10, 2, 2);
+    baum.setZweig("**");        // zwei Zeichen
+    baum.setKugel("");          // kein Zeichen
+    baum.setKerze(null);
+    baum.zeichnen(5);
+}
+
+void testUngueltigeWahrscheinlichkeiten() {
+    System.out.println("--- 2 Fehler, danach unverändert 20, 10 ---");
+    Christbaum baum = new Christbaum(10, 2, 2);
+    baum.setKugelProzent(95);   // mit 10 % Kerzen mehr als 100 %
+    baum.setKerzenProzent(-1);
+    System.out.println(baum.getKugelProzent() + ", "
+            + baum.getKerzenProzent());
 }</code></pre>
 </div>
 </details>
