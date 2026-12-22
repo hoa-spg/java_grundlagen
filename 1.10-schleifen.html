@@ -1276,7 +1276,7 @@ public class ZeichenTools {
 </div>
 </details>
             <details class="code-collapse">
-  <summary><span class="code-filename">Lösung – Christbaum.java</span> <span class="code-collapse-hint">Code anzeigen (246 Zeilen)</span></summary>
+  <summary><span class="code-filename">Lösung – Christbaum.java</span> <span class="code-collapse-hint">Code anzeigen (262 Zeilen)</span></summary>
 <div class="code-block">
   <div class="code-header">
     <span class="code-filename">Lösung – Christbaum.java</span>
@@ -1453,6 +1453,22 @@ public class Christbaum {
         return einrueckung;
     }
 
+    public String getZweig() {
+        return zweig;
+    }
+
+    public String getKugel() {
+        return kugel;
+    }
+
+    public String getKerze() {
+        return kerze;
+    }
+
+    public String getStamm() {
+        return stamm;
+    }
+
     public int getKugelProzent() {
         return kugelProzent;
     }
@@ -1530,94 +1546,206 @@ public class Christbaum {
 }</code></pre>
 </div>
 </details>
+            <p>Getestet wird mit JUnit (Lektion 1.7). Das Aussehen des Baumes hängt vom Zufall ab und wird mit dem Auge kontrolliert; Setter und einzelne Linien prüfen die Tests automatisch:</p>
             <details class="code-collapse">
-  <summary><span class="code-filename">Lösung – TestChristbaum.java</span> <span class="code-collapse-hint">Code anzeigen (82 Zeilen)</span></summary>
+  <summary><span class="code-filename">Lösung – ChristbaumTest.java</span> <span class="code-collapse-hint">Code anzeigen (131 Zeilen)</span></summary>
 <div class="code-block">
   <div class="code-header">
-    <span class="code-filename">Lösung – TestChristbaum.java</span>
+    <span class="code-filename">Lösung – ChristbaumTest.java</span>
     <span class="code-lang">Java</span>
   </div>
-  <pre><code class="language-java">void main() {
-    testBeispieleVomUebungsblatt();
-    testStandardbaum();
-    testVielSchmuck();
-    testOhneSchmuck();
-    testEigeneSymbole();
-    testUngueltigeForm();
-    testUngueltigeSymbole();
-    testUngueltigeWahrscheinlichkeiten();
-}
+  <pre><code class="language-java">import static org.junit.jupiter.api.Assertions.*;
 
-void testBeispieleVomUebungsblatt() {
-    System.out.println("--- Beispiele vom Übungsblatt ---");
-    Christbaum klein = new Christbaum(10, 2, 2);
-    klein.zeichnen(5);
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-    Christbaum mittel = new Christbaum(20, 3, 4);
-    mittel.zeichnen(5);
+public class ChristbaumTest {
 
-    Christbaum gross = new Christbaum(28, 4, 2);
-    gross.zeichnen(5);
-}
+    private Christbaum baum;
 
-void testStandardbaum() {
-    System.out.println("--- Standardbaum ohne Abstand von links ---");
-    Christbaum baum = new Christbaum();
-    baum.zeichnen(0);
-}
+    @BeforeEach
+    public void setUp() {
+        baum = new Christbaum(10, 2, 2);
+    }
 
-void testVielSchmuck() {
-    System.out.println("--- 30 % Kugeln, 25 % Kerzen ---");
-    Christbaum baum = new Christbaum(20, 3, 4);
-    baum.setKugelProzent(30);
-    baum.setKerzenProzent(25);
-    baum.zeichnen(5);
-}
+    @Test
+    public void testStandardwerte() {
+        Christbaum standard = new Christbaum();
+        assertEquals(28, standard.getHoehe());
+        assertEquals(4, standard.getAnzahlAeste());
+        assertEquals(2, standard.getEinrueckung());
+        assertEquals(20, standard.getKugelProzent());
+        assertEquals(10, standard.getKerzenProzent());
+    }
 
-void testOhneSchmuck() {
-    System.out.println("--- 0 %: nur Zweige, keine Kugeln und Kerzen ---");
-    Christbaum baum = new Christbaum(10, 2, 2);
-    baum.setKugelProzent(0);
-    baum.setKerzenProzent(0);
-    baum.zeichnen(5);
-}
+    @Test
+    public void testKonstruktor() {
+        assertEquals(10, baum.getHoehe());
+        assertEquals(2, baum.getAnzahlAeste());
+        assertEquals(2, baum.getEinrueckung());
+    }
 
-void testEigeneSymbole() {
-    System.out.println("--- normale Zeichen statt Emojis ---");
-    Christbaum baum = new Christbaum(10, 2, 2);
-    baum.setZweig("*");
-    baum.setKugel("O");
-    baum.setKerze("i");
-    baum.setStamm("I");
-    baum.zeichnen(5);
-}
+    @Test
+    public void testFormAendern() {
+        baum.setHoehe(20);
+        baum.setAnzahlAeste(3);
+        baum.setEinrueckung(4);
+        assertEquals(20, baum.getHoehe());
+        assertEquals(3, baum.getAnzahlAeste());
+        assertEquals(4, baum.getEinrueckung());
+    }
 
-void testUngueltigeForm() {
-    System.out.println("--- 3 Fehler, danach unveränderte Form 10, 2, 2 ---");
-    Christbaum baum = new Christbaum(10, 2, 2);
-    baum.setHoehe(-1);
-    baum.setAnzahlAeste(5);     // nur 2 Zeilen pro Ast
-    baum.setEinrueckung(5);     // Äste haben nur 5 Zeilen
-    System.out.println(baum.getHoehe() + ", " + baum.getAnzahlAeste()
-            + ", " + baum.getEinrueckung());
-}
+    @Test
+    public void testUngueltigeHoehe() {
+        baum.setHoehe(-1);
+        assertEquals(10, baum.getHoehe());
+        baum.setHoehe(5);           // nur 2 Zeilen pro Ast
+        assertEquals(10, baum.getHoehe());
+    }
 
-void testUngueltigeSymbole() {
-    System.out.println("--- 3 Fehler, danach unveränderte Symbole ---");
-    Christbaum baum = new Christbaum(10, 2, 2);
-    baum.setZweig("**");        // zwei Zeichen
-    baum.setKugel("");          // kein Zeichen
-    baum.setKerze(null);
-    baum.zeichnen(5);
-}
+    @Test
+    public void testUngueltigeAnzahlAeste() {
+        baum.setAnzahlAeste(0);
+        assertEquals(2, baum.getAnzahlAeste());
+        baum.setAnzahlAeste(5);     // nur 2 Zeilen pro Ast
+        assertEquals(2, baum.getAnzahlAeste());
+    }
 
-void testUngueltigeWahrscheinlichkeiten() {
-    System.out.println("--- 2 Fehler, danach unverändert 20, 10 ---");
-    Christbaum baum = new Christbaum(10, 2, 2);
-    baum.setKugelProzent(95);   // mit 10 % Kerzen mehr als 100 %
-    baum.setKerzenProzent(-1);
-    System.out.println(baum.getKugelProzent() + ", "
-            + baum.getKerzenProzent());
+    @Test
+    public void testUngueltigeEinrueckung() {
+        baum.setEinrueckung(0);
+        assertEquals(2, baum.getEinrueckung());
+        baum.setEinrueckung(4);     // größter erlaubter Wert
+        assertEquals(4, baum.getEinrueckung());
+        baum.setEinrueckung(5);     // ein Ast hat nur 5 Zeilen
+        assertEquals(4, baum.getEinrueckung());
+    }
+
+    @Test
+    public void testSymboleAendern() {
+        baum.setZweig("*");
+        baum.setKugel("O");
+        baum.setKerze("i");
+        baum.setStamm("I");
+        assertEquals("*", baum.getZweig());
+        assertEquals("O", baum.getKugel());
+        assertEquals("i", baum.getKerze());
+        assertEquals("I", baum.getStamm());
+    }
+
+    @Test
+    public void testUngueltigeSymbole() {
+        baum.setZweig("**");        // zwei Zeichen
+        baum.setKugel("");          // kein Zeichen
+        baum.setKerze(null);
+        baum.setStamm("II");
+        assertEquals("🌲", baum.getZweig());
+        assertEquals("🔴", baum.getKugel());
+        assertEquals("🕯", baum.getKerze());
+        assertEquals("🟫", baum.getStamm());
+    }
+
+    @Test
+    public void testWahrscheinlichkeiten() {
+        baum.setKugelProzent(90);   // mit 10 % Kerzen genau 100 %
+        assertEquals(90, baum.getKugelProzent());
+        baum.setKerzenProzent(11);  // zusammen 101 %
+        assertEquals(10, baum.getKerzenProzent());
+        baum.setKugelProzent(-1);
+        assertEquals(90, baum.getKugelProzent());
+    }
+
+    // Ob der Baum schön aussieht, muss man mit dem Auge kontrollieren:
+    // die drei Beispiele vom Übungsblatt
+
+    @Test
+    public void testZeichnenKlein() {
+        baum.zeichnen(5);
+    }
+
+    @Test
+    public void testZeichnenMittel() {
+        Christbaum mittel = new Christbaum(20, 3, 4);
+        mittel.zeichnen(5);
+    }
+
+    @Test
+    public void testZeichnenGross() {
+        Christbaum gross = new Christbaum(28, 4, 2);
+        gross.zeichnen(5);
+    }
+
+    @Test
+    public void testZeichnenMitNormalenZeichen() {
+        baum.setZweig("*");
+        baum.setKugel("O");
+        baum.setKerze("i");
+        baum.setStamm("I");
+        baum.zeichnen(5);
+    }
+
+}</code></pre>
+</div>
+</details>
+            <details class="code-collapse">
+  <summary><span class="code-filename">Lösung – ZeichenToolsTest.java</span> <span class="code-collapse-hint">Code anzeigen (53 Zeilen)</span></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">Lösung – ZeichenToolsTest.java</span>
+    <span class="code-lang">Java</span>
+  </div>
+  <pre><code class="language-java">import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+public class ZeichenToolsTest {
+
+    private ZeichenTools tools;
+
+    @BeforeEach
+    public void setUp() {
+        tools = new ZeichenTools();
+    }
+
+    @Test
+    public void testIstEinZeichen() {
+        assertTrue(tools.istEinZeichen("*"));
+        assertTrue(tools.istEinZeichen("🌲"));
+        assertFalse(tools.istEinZeichen("**"));
+        assertFalse(tools.istEinZeichen("🌲🌲"));
+        assertFalse(tools.istEinZeichen(""));
+        assertFalse(tools.istEinZeichen(null));
+    }
+
+    @Test
+    public void testErzeugeLinie() {
+        // normale Zeichen bekommen ein Leerzeichen dazu, Emojis nicht
+        assertEquals("* * * ", tools.erzeugeLinie(3, "*"));
+        assertEquals("🌲🌲🌲", tools.erzeugeLinie(3, "🌲"));
+        assertEquals("", tools.erzeugeLinie(0, "*"));
+    }
+
+    // Bei 0 % und 100 % ist das Ergebnis trotz Zufall eindeutig
+
+    @Test
+    public void testNurZweige() {
+        assertEquals("* * * * ",
+                tools.erzeugeChristbaumLinie(4, "*", "O", 0, "i", 0));
+    }
+
+    @Test
+    public void testNurKugeln() {
+        assertEquals("O O O O ",
+                tools.erzeugeChristbaumLinie(4, "*", "O", 100, "i", 0));
+    }
+
+    @Test
+    public void testNurKerzen() {
+        assertEquals("i i i i ",
+                tools.erzeugeChristbaumLinie(4, "*", "O", 0, "i", 100));
+    }
+
 }</code></pre>
 </div>
 </details>
